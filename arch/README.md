@@ -1,0 +1,23 @@
+# **List of Architecture**
+
+- alpha
+- arc
+- arm
+- arm64
+- csky
+- hexagon
+- loongarch
+- m68k
+- microblaze
+- mips
+- nios2
+- openrisc
+- parisc
+- powerpc
+- riscv
+- s390
+- sh
+- sparc
+- um
+- x86
+- xrensa
