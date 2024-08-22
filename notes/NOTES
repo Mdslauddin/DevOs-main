@@ -1,0 +1,14 @@
+-------------------------------------
+proram run: 
+
+	nasm -f bin file.asm -o file.bin
+	nasm -f bin file.asm -o file.img
+	xxd boot.img
+	
+	chmod +x run.sh
+	./run.sh 
+	
+
+	qemu-system-x86_64 file.bin
+
+----------------------------------------
