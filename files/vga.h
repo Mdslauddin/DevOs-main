@@ -3,7 +3,8 @@
 
 #include "types.h" // uint8, uint32, uint64
 
-#define VGA_ADDRESS 0xA0000 
+#define VGA_ADDRESS 0xA0000
+#define BUFSIZE 2200 
 uint16* vga_buffer;
 
 #define VGA_WIDTH 80
@@ -40,6 +41,8 @@ extern void print_char(char);
 extern void print_string(char *str);
 extern void print_int(int);
 extern void print_binary(uint32 num);
+
+
 
 
 #endif
