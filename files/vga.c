@@ -167,3 +167,24 @@ void vga_disable_cursor(){
 }
 
 
+
+
+
+void vga_graphics_clear_color(uint8 color)
+
+{
+
+	for(uint32 index=0; index<VGA_MAX; index++)
+		vga_buffer[index] = color;
+
+}
+
+
+void vga_graphics_putpixel(uint16 x, uint16 y, uint8 color)
+{
+	uint32 index = 0;
+	index = 320*y+x;
+	if(index < VGA_MAX)
+			vga_buffer[index] = color;
+
+}
