@@ -3,15 +3,14 @@
 
 
 
-/* This is the master header for the kernel. It includes some other files
+/** This is the master header for the kernel. It includes some other files
+  * and defines the principal constants.
+  *
+ */
 
- * and defines the principal constants.
-
-*/
-
-#include "vga.h"
-#include "string.h"
-
+#include "vga.h" // init_vga(WHITE, BLACK);
+// #include "string.h"
+#include "about.h" // about()
 
 
 

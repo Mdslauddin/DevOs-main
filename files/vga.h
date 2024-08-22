@@ -3,7 +3,7 @@
 
 #include "types.h" // uint8, uint32, uint64
 
-#define VGA_ADDRESS 0xA0000
+#define VGA_TEXT_ADDRESS 0xB8000 //0xA0000
 #define BUFSIZE 2200 
 uint16* vga_buffer;
 
