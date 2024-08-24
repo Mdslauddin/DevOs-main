@@ -14,8 +14,11 @@ gcc -m32 -c ports.c -o ports.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 # compile vga.c file
 gcc -m32 -c vga.c -o vga.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+# compile cpu.c file
+gcc -m32 -c cpu.c -o cpu.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

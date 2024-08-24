@@ -11,6 +11,7 @@
 #include "vga.h" // init_vga(WHITE, BLACK);
 // #include "string.h"
 #include "about.h" // about()
+#include "cpu.h" // cpuid_test()
 
 
 
