@@ -1,11 +1,35 @@
 #ifndef PORTS_H
 #define PORTS_H
 
-#include "types.h" // uint8_t, uint16_t, uint32_t
+#include "types.h" // uint8, uint16, uint32
+
+/*
+ * Common port I/O Operations:
+ *
+ **/
 
 
 
+/* Input Operations */
+// (inb,  port_byte_in, inportb)
+unsigned char  inb(unsigned short port); // Read a byte from the specified port.
+// (inw, port_word_in, inports)
+unsigned short inw(unsigned short port); // Read a word (2 bytes) from the specified port.
+// (inl, inportl)
+unsigned int   inl(unsigned short port); // Read a long word (4 bytes) from the specified port.
 
+/* Ouput Operations */
+// (outb, port_byte_out, outportb)
+void outb(unsigned short port, unsigned char data); // Write a byte to the specified port.
+// (outw, port_word_out, outports )
+void outw(unsigned short port, unsigned short data); // Write a word (2 bytes) to the specified port.
+// (outl, outportl )
+void outl(unsigned short port, unsigned int value); // Write a long word (4 bytes) to the specified port.
+
+
+/* wait for response */
+void io_wait(void);
 
 
 #endif
+
