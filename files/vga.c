@@ -138,3 +138,32 @@ void print_binary(uint32 num)
 }
 
 
+/**
+  * set cursor position to given (x, y)
+  * by writing to CRT controller registers
+  */
+
+void vga_set_cursor_pos(uint8 x, uint8 y){
+
+
+	// The screen is 80 characters wide...
+
+		uint16 cursorLocation = y* VGA_WIDTH +x;
+		outb(0x3D4, 14);
+		outb(0x3D5, cursorLocation >> 8);
+		outb(0x3D4, 15);
+		outb(0x3D5, cursorLocation);
+}
+
+/**
+  * disable blinking top-Left cursor
+  * by writing to CRT controller registers
+  */
+
+void vga_disable_cursor(){
+
+	outb(0x3D4, 10);
+	outb(0x3D5, 32);
+}
+
+

@@ -42,7 +42,8 @@ extern void print_string(char *str);
 extern void print_int(int);
 extern void print_binary(uint32 num);
 
-
+void vga_set_cursor_pos(uint8 x, uint8 y);
+void vga_disable_cursor();
 
 
 #endif
