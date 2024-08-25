@@ -5,6 +5,10 @@
   * vga_set_cursor_pos(20, 10);
   * 
  */
+ 
+ 
+ 
+/** The main function that `boot.s` jumps to. */
 void kmain()
 
 {
