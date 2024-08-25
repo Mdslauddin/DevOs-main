@@ -9,4 +9,5 @@
 
 
 char get_ascii_char(uint8 key_code);
+void test_input();
 #endif
