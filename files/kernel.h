@@ -13,7 +13,8 @@
 #include "about.h" // about()
 #include "cpu.h" // cpuid_test()
 #include "bitmap.h" 
-
+#include "keyboard.h"
+#include "ports.h"
 
 
 #endif /* KERNEL_H */

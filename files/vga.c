@@ -1,6 +1,6 @@
 #include "vga.h"
 #include "string.h" // digit_count
-#include "ports.h" // outb
+#include "ports.h" // outportb
 
 static uint8 cursor_pos_x = 0, cursor_pos_y = 0;
 
@@ -12,7 +12,6 @@ static uint32 next_line_index = 1;
 uint8 g_fore_color = WHITE, g_back_color = BLUE;
 //digit ascii code for printing integers
 int digit_ascii_codes[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
-
 
 uint16 vga_entry(unsigned char ch, uint8 fore_color, uint8 back_color) 
 {
@@ -30,7 +29,6 @@ uint16 vga_entry(unsigned char ch, uint8 fore_color, uint8 back_color)
   return ax;
 }
 
-
 //clear video buffer array
 void clear_vga_buffer(uint16 **buffer, uint8 fore_color, uint8 back_color)
 {
@@ -46,7 +44,6 @@ void clear_vga_buffer(uint16 **buffer, uint8 fore_color, uint8 back_color)
 	vga_set_cursor_pos( cursor_pos_x, cursor_pos_y);
 }
 
-
 //initialize vga buffer
 void init_vga(uint8 fore_color, uint8 back_color)
 {
@@ -56,8 +53,9 @@ void init_vga(uint8 fore_color, uint8 back_color)
   g_back_color = back_color;
 }
 
-
-/* increase vga_index by width of row(80) */
+/*
+increase vga_index by width of row(80)
+*/
 void print_new_line()
 {
   if(next_line_index >= 55){
@@ -68,7 +66,7 @@ void print_new_line()
   next_line_index++;
 }
 
-/* assign ascii character to video buffer */
+//assign ascii character to video buffer
 void print_char(char ch)
 {
 
@@ -90,7 +88,8 @@ void print_char(char ch)
 
 
 
-/* print string by calling print_char */
+
+//print string by calling print_char
 void print_string(char *str)
 {
   uint32 index = 0;
@@ -100,15 +99,15 @@ void print_string(char *str)
   }
 }
 
-
-
-/* print int by converting it into string & then printing string */
+//print int by converting it into string
+//& then printing string
 void print_int(int num)
 {
   char str_num[digit_count(num)+1];
   itoa(num, str_num);
   print_string(str_num);
 }
+
 
 
 void print_binary(uint32 num)
@@ -138,10 +137,15 @@ void print_binary(uint32 num)
 }
 
 
+
+
+
+
 /**
-  * set cursor position to given (x, y)
-  * by writing to CRT controller registers
-  */
+	* set cursor position to given (x, y)
+	* by writing to CRT controller registers
+	*/
+
 
 void vga_set_cursor_pos(uint8 x, uint8 y){
 
@@ -156,9 +160,9 @@ void vga_set_cursor_pos(uint8 x, uint8 y){
 }
 
 /**
-  * disable blinking top-Left cursor
-  * by writing to CRT controller registers
-  */
+	* disable blinking top-Left cursor
+	* by writing to CRT controller registers
+	*/
 
 void vga_disable_cursor(){
 
@@ -166,12 +170,10 @@ void vga_disable_cursor(){
 	outb(0x3D5, 32);
 }
 
+// ------------------------------------------------------------------------
 
-
-
-
-
-
+// a global vga buffer
+static uint8* g_vga_buffer;
 /*
 See IntelÂ® OpenSource HD Graphics PRM pdf file for following defined data for each vga register
 and its explaination
@@ -259,10 +261,9 @@ void vga_graphics_clear_color(uint8 color)
 {
 
 	for(uint32 index=0; index<VGA_MAX; index++)
-		vga_buffer[index] = color;
+		g_vga_buffer[index] = color;
 
 }
-
 
 
 void vga_graphics_init() {
@@ -272,7 +273,7 @@ void vga_graphics_init() {
     set_graphics_controller_registers();
     set_attribute_controller_registers();
 
-    vga_buffer = (uint16*)VGA_ADDRESS;
+    g_vga_buffer = (uint8*)VGA_ADDRESS;
 
     vga_graphics_clear_color(WHITE);
 }
@@ -283,7 +284,7 @@ void vga_graphics_putpixel(uint16 x, uint16 y, uint8 color)
 	uint32 index = 0;
 	index = 320*y+x;
 	if(index < VGA_MAX)
-			vga_buffer[index] = color;
+			g_vga_buffer[index] = color;
 
 }
 
@@ -311,4 +312,9 @@ void vga_graphics_draw_line(uint16 x1, uint16 y1, uint16 x2, uint16 y2, uint8 co
    return;
   }
 
- }
+
+}
+
+
+
+
