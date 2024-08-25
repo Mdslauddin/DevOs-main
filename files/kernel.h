@@ -16,6 +16,7 @@
 #include "keyboard.h"
 #include "ports.h"
 #include "multiboot.h"
+#include "stdio.h"
 
 
 #endif /* KERNEL_H */

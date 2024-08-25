@@ -22,6 +22,8 @@ void kmain()
 	  init_vga(WHITE,BLACK);
 	  about();
 	  test_input();
+		printf("Hello World !");
+	
 	
 
 
