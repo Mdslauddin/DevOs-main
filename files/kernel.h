@@ -15,6 +15,7 @@
 #include "bitmap.h" 
 #include "keyboard.h"
 #include "ports.h"
+#include "multiboot.h"
 
 
 #endif /* KERNEL_H */

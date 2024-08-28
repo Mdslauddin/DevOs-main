@@ -81,12 +81,13 @@ void test_input()
 
 
 /** The main function that `boot.s` jumps to. */
-void kmain()
+void kmain(unsigned long magic, unsigned long addr)
 
 {
 
-	 
-	
+
+
+
 	
 	 // vga_graphics_init();
 	 // vga_graphics_clear_color(CYAN); 

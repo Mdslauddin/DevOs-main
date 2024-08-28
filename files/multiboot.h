@@ -1,6 +1,12 @@
 /**
   * panicOs-master->kernel->core
   * lyos-develop->include
+  * 
+  * A Multiboot header file is a data structure that contains information about an operating system kernel,
+  * used by the Multiboot bootloader to load and execute the kernel.
+  * Why we use multiboot header files. ?
+  * 
+  * 
   */
 
 #ifndef MULTIBOOT_HEADER
