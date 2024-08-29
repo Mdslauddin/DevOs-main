@@ -5,7 +5,14 @@
 
 /*
  * Common port I/O Operations:
- *
+ * 
+ *  These are C wrappers around the assembly instruction IN and OUT
+ *  to move data to and from I/O ports.  These variants are historically
+ *  called inb/inw/inl outb/outw/outl for in/out of byte (8 bits),
+ *  word (16 bits), and long (32 bits) respectively.
+ *  Note that some devices requires the "slow" variants that do an
+ *  extra dummy I/O in order to give the device more time to respond.
+ * 
  **/
 
 
