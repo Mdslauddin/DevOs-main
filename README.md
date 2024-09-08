@@ -13,7 +13,7 @@ Development Operating System with Gui
 
 # TODO:
 
-**KERNEL :**
+**KERNEL:**
 
 
 **DRIVERS and Usages:**
