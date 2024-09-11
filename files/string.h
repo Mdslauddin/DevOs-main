@@ -4,7 +4,8 @@
 #include "types.h" // uint8, uint16, uint32
 
 uint32 digit_count(int num);
-void itoa(int num, char *number);
+
+//void itoa(int num, char *number);
 
 
 void *memset(void *dst, char c, uint32 n);
@@ -22,6 +23,6 @@ void strcat(char *dest, const char *src);
 
 int isspace(char c);
 
-
+void itoa(char *buf, int base, int d);
 
 #endif

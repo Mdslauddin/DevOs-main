@@ -12,6 +12,7 @@ uint32 digit_count(int num)
   return count;
 }
 
+/* 
 void itoa(int num, char *number)
 {
   int dgcount = digit_count(num);
@@ -30,6 +31,9 @@ void itoa(int num, char *number)
     number[dgcount] = '\0';
   }
 }
+
+*/
+
 
 
 void *memset(void *dst, char c, uint32 n) {
@@ -92,4 +96,39 @@ void strcat(char *dest, const char *src) {
 
 int isspace(char c) {
     return c == ' ' || c == '\t' || c == '\n' || c == '\v' || c == '\f' || c == '\r';
+}
+
+void itoa(char *buf, int base, int d) {
+    char *p = buf;
+    char *p1, *p2;
+    unsigned long ud = d;
+    int divisor = 10;
+
+    /* If %d is specified and D is minus, put â€˜-â€™ in the head. */
+    if (base == 'd' && d < 0) {
+        *p++ = '-';
+        buf++;
+        ud = -d;
+    } else if (base == 'x')
+        divisor = 16;
+
+    /* Divide UD by DIVISOR until UD == 0. */
+    do {
+        int remainder = ud % divisor;
+        *p++ = (remainder < 10) ? remainder + '0' : remainder + 'a' - 10;
+    } while (ud /= divisor);
+
+    /* Terminate BUF. */
+    *p = 0;
+
+    /* Reverse BUF. */
+    p1 = buf;
+    p2 = p - 1;
+    while (p1 < p2) {
+        char tmp = *p1;
+        *p1 = *p2;
+        *p2 = tmp;
+        p1++;
+        p2--;
+    }
 }
