@@ -12,8 +12,7 @@ uint32 digit_count(int num)
   return count;
 }
 
-/* 
-void itoa(int num, char *number)
+void my_itoa(int num, char *number)
 {
   int dgcount = digit_count(num);
   int index = dgcount - 1;
@@ -31,8 +30,6 @@ void itoa(int num, char *number)
     number[dgcount] = '\0';
   }
 }
-
-*/
 
 
 

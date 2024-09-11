@@ -104,7 +104,7 @@ void print_string(char *str)
 void print_int(int num)
 {
   char str_num[digit_count(num)+1];
-  itoa(num, str_num);
+  my_itoa(num, str_num);
   print_string(str_num);
 }
 

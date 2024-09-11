@@ -5,7 +5,7 @@
 
 uint32 digit_count(int num);
 
-//void itoa(int num, char *number);
+void my_itoa(int num, char *number);
 
 
 void *memset(void *dst, char c, uint32 n);
