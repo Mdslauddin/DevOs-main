@@ -1,207 +1,114 @@
-/**
-  * panicOs-master->kernel->core
-  * lyos-develop->include
-  * 
-  * A Multiboot header file is a data structure that contains information about an operating system kernel,
-  * used by the Multiboot bootloader to load and execute the kernel.
-  * Why we use multiboot header files. ?
-  * 
-  * 
-  */
+#ifndef MULTIBOOT_H
+#define MULTIBOOT_H
 
-#ifndef MULTIBOOT_HEADER
-#define MULTIBOOT_HEADER 1
+#include "types.h"
 
-/* How many bytes from the start of the file we search for the header. */
-#define MULTIBOOT_SEARCH 8192
+#define MULTIBOOT_MAGIC_HEADER      0x1BADB002
+#define MULTIBOOT_BOOTLOADER_MAGIC  0x2BADB002
 
-/* The magic field should contain this. */
-#define MULTIBOOT_HEADER_MAGIC 0x1BADB002
-
-/* This should be in %eax. */
-#define MULTIBOOT_BOOTLOADER_MAGIC 0x2BADB002
-
-/* The bits in the required part of flags field we don't support. */
-#define MULTIBOOT_UNSUPPORTED 0x0000fffc
-
-/* Alignment of multiboot modules. */
-#define MULTIBOOT_MOD_ALIGN 0x00001000
-
-/* Alignment of the multiboot info structure. */
-#define MULTIBOOT_INFO_ALIGN 0x00000004
-
-/* Flags set in the 'flags' member of the multiboot header. */
-
-/* Align all boot modules on i386 page (4KB) boundaries. */
-#define MULTIBOOT_PAGE_ALIGN 0x00000001
-
-/* Must pass memory information to OS. */
-#define MULTIBOOT_MEMORY_INFO 0x00000002
-
-/* Must pass video information to OS. */
-#define MULTIBOOT_VIDEO_MODE 0x00000004
-
-/* This flag indicates the use of the address fields in the header. */
-#define MULTIBOOT_AOUT_KLUDGE 0x00010000
-
-/* Flags to be set in the 'flags' member of the multiboot info structure. */
-
-/* is there basic lower/upper memory information? */
-#define MULTIBOOT_INFO_MEMORY 0x00000001
-/* is there a boot device set? */
-#define MULTIBOOT_INFO_BOOTDEV 0x00000002
-/* is the command-line defined? */
-#define MULTIBOOT_INFO_CMDLINE 0x00000004
-/* are there modules to do something with? */
-#define MULTIBOOT_INFO_MODS 0x00000008
-
-/* These next two are mutually exclusive */
-
-/* is there a symbol table loaded? */
-#define MULTIBOOT_INFO_AOUT_SYMS 0x00000010
-/* is there an ELF section header table? */
-#define MULTIBOOT_INFO_ELF_SHDR 0X00000020
-
-/* is there a full memory map? */
-#define MULTIBOOT_INFO_MEM_MAP 0x00000040
-
-/* Is there drive info? */
-#define MULTIBOOT_INFO_DRIVE_INFO 0x00000080
-
-/* Is there a config table? */
-#define MULTIBOOT_INFO_CONFIG_TABLE 0x00000100
-
-/* Is there a boot loader name? */
-#define MULTIBOOT_INFO_BOOT_LOADER_NAME 0x00000200
-
-/* Is there a APM table? */
-#define MULTIBOOT_INFO_APM_TABLE 0x00000400
-
-/* Is there video information? */
-#define MULTIBOOT_INFO_VIDEO_INFO 0x00000800
-
-#ifndef ASM_FILE
-
-typedef unsigned short multiboot_uint16_t;
-typedef unsigned int multiboot_uint32_t;
-typedef unsigned long long multiboot_uint64_t;
-
-struct multiboot_header {
-    /* Must be MULTIBOOT_MAGIC - see above. */
-    multiboot_uint32_t magic;
-
-    /* Feature flags. */
-    multiboot_uint32_t flags;
-
-    /* The above fields plus this one must equal 0 mod 2^32. */
-    multiboot_uint32_t checksum;
-
-    /* These are only valid if MULTIBOOT_AOUT_KLUDGE is set. */
-    multiboot_uint32_t header_addr;
-    multiboot_uint32_t load_addr;
-    multiboot_uint32_t load_end_addr;
-    multiboot_uint32_t bss_end_addr;
-    multiboot_uint32_t entry_addr;
-
-    /* These are only valid if MULTIBOOT_VIDEO_MODE is set. */
-    multiboot_uint32_t mode_type;
-    multiboot_uint32_t width;
-    multiboot_uint32_t height;
-    multiboot_uint32_t depth;
-};
+/* The Multiboot header. */
+typedef struct {
+    uint32 magic;
+    uint32 flags;
+    uint32 checksum;
+    uint32 header_addr;
+    uint32 load_addr;
+    uint32 load_end_addr;
+    uint32 bss_end_addr;
+    uint32 entry_addr;
+} MULTIBOOT_HEADER;
 
 /* The symbol table for a.out. */
-struct multiboot_aout_symbol_table {
-    multiboot_uint32_t tabsize;
-    multiboot_uint32_t strsize;
-    multiboot_uint32_t addr;
-    multiboot_uint32_t reserved;
-};
-typedef struct multiboot_aout_symbol_table multiboot_aout_symbol_table_t;
+typedef struct {
+    uint32 tabsize;
+    uint32 strsize;
+    uint32 addr;
+    uint32 reserved;
+} AOUT_SYMBOL_TABLE;
 
 /* The section header table for ELF. */
-struct multiboot_elf_section_header_table {
-    multiboot_uint32_t num;
-    multiboot_uint32_t size;
-    multiboot_uint32_t addr;
-    multiboot_uint32_t shndx;
-};
-typedef struct multiboot_elf_section_header_table
-    multiboot_elf_section_header_table_t;
+typedef struct {
+    uint32 num;
+    uint32 size;
+    uint32 addr;
+    uint32 shndx;
+} ELF_SECTION_HEADER_TABLE;
 
-struct multiboot_info {
-    /* Multiboot info version number */
-    multiboot_uint32_t flags;
+typedef struct {
+    /* required, defined in entry.asm */
+    uint32 flags;
 
-    /* Available memory from BIOS */
-    multiboot_uint32_t mem_lower;
-    multiboot_uint32_t mem_upper;
+    /* available low-high memory from BIOS, present if flags[0] is set(MEMINFO in entry.asm) */
+    uint32 mem_low;
+    uint32 mem_high;
 
-    /* "root" partition */
-    multiboot_uint32_t boot_device;
+    /* "root" partition, present if flags[1] is set(BOOTDEVICE in entry.asm) */
+    uint32 boot_device;
 
-    /* Kernel command line */
-    multiboot_uint32_t cmdline;
+    /* kernel command line, present if flags[2] is set(CMDLINE in entry.asm) */
+    uint32 cmdline;
 
-    /* Boot-Module list */
-    multiboot_uint32_t mods_count;
-    multiboot_uint32_t mods_addr;
+    /* no of modules loaded, present if flags[3] is set(MODULECOUNT in entry.asm) */
+    uint32 modules_count;
+    uint32 modules_addr;
 
+    /* symbol table info, present if flags[4] & flags[5] is set(SYMT in entry.asm) */
     union {
-        multiboot_aout_symbol_table_t aout_sym;
-        multiboot_elf_section_header_table_t elf_sec;
+        AOUT_SYMBOL_TABLE aout_sym;
+        ELF_SECTION_HEADER_TABLE elf_sec;
     } u;
 
-    /* Memory Mapping buffer */
-    multiboot_uint32_t mmap_length;
-    multiboot_uint32_t mmap_addr;
+    /* memory mapping, present if flags[6] is set(MEMMAP in entry.asm) */
+    uint32 mmap_length;
+    uint32 mmap_addr;
 
-    /* Drive Info buffer */
-    multiboot_uint32_t drives_length;
-    multiboot_uint32_t drives_addr;
+    /* drive info, present if flags[7] is set(DRIVE in entry.asm) */
+    uint32 drives_length;
+    uint32 drives_addr;
 
-    /* ROM configuration table */
-    multiboot_uint32_t config_table;
+    /* ROM configuration table, present if flags[8] is set(CONFIGT in entry.asm) */
+    uint32 config_table;
 
-    /* Boot Loader Name */
-    multiboot_uint32_t boot_loader_name;
+    /* boot loader name, present if flags[9] is set(BOOTLDNAME in entry.asm) */
+    uint32 boot_loader_name;
 
-    /* APM table */
-    multiboot_uint32_t apm_table;
+    /* Advanced Power Management(APM) table, present if flags[10] is set(APMT in entry.asm) */
+    uint32 apm_table;
 
-    /* Video */
-    multiboot_uint32_t vbe_control_info;
-    multiboot_uint32_t vbe_mode_info;
-    multiboot_uint16_t vbe_mode;
-    multiboot_uint16_t vbe_interface_seg;
-    multiboot_uint16_t vbe_interface_off;
-    multiboot_uint16_t vbe_interface_len;
-};
-typedef struct multiboot_info multiboot_info_t;
+    /* video info, present if flags[11] is set(VIDEO in entry.asm) */
+    uint32 vbe_control_info;
+    uint32 vbe_mode_info;
+    uint16 vbe_mode;
+    uint16 vbe_interface_seg;
+    uint16 vbe_interface_off;
+    uint16 vbe_interface_len;
 
-struct multiboot_mmap_entry {
-    multiboot_uint32_t size;
-    multiboot_uint64_t addr;
-    multiboot_uint64_t len;
-#define MULTIBOOT_MEMORY_AVAILABLE 1
-#define MULTIBOOT_MEMORY_RESERVED 2
-    multiboot_uint32_t type;
-} __attribute__((packed));
-typedef struct multiboot_mmap_entry multiboot_memory_map_t;
+    /* video framebufer info, present if flags[12] is set(VIDEO_FRAMEBUF in entry.asm)  */
+    uint64 framebuffer_addr;
+    uint32 framebuffer_pitch;
+    uint32 framebuffer_width;
+    uint32 framebuffer_height;
+    uint8 framebuffer_bpp;
+    uint8 framebuffer_type;  // indexed = 0, RGB = 1, EGA = 2
 
-struct multiboot_mod_list {
-    /* the memory used goes from bytes 'mod_start' to 'mod_end-1' inclusive */
-    multiboot_uint32_t mod_start;
-    multiboot_uint32_t mod_end;
+} MULTIBOOT_INFO;
 
-    /* Module command line */
-    multiboot_uint32_t cmdline;
 
-    /* padding to take it to 16 bytes (must be zero) */
-    multiboot_uint32_t pad;
-};
-typedef struct multiboot_mod_list multiboot_module_t;
+typedef enum {
+    MULTIBOOT_MEMORY_AVAILABLE = 1,
+    MULTIBOOT_MEMORY_RESERVED,
+    MULTIBOOT_MEMORY_ACPI_RECLAIMABLE,
+    MULTIBOOT_MEMORY_NVS,
+    MULTIBOOT_MEMORY_BADRAM
+} MULTIBOOT_MEMORY_TYPE;
 
-#endif /* ! ASM_FILE */
+typedef struct {
+    uint32 size;
+    uint32 addr_low;
+    uint32 addr_high;
+    uint32 len_low;
+    uint32 len_high;
+    MULTIBOOT_MEMORY_TYPE type;
+} MULTIBOOT_MEMORY_MAP;
 
-#endif /* ! MULTIBOOT_HEADER */
+#endif
