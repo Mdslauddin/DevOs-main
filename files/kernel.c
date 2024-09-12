@@ -8,13 +8,13 @@
   * cpuid_test(); -> at gui not work
   * 
   * 
-  * // vga_graphics_init();
-	 // vga_graphics_clear_color(CYAN); 
-   // draw_string(10, 10, BLACK, "GUIOS");
-	  init_vga(WHITE,BLACK);
-	  about();
-	  test_input();
-		printf("Hello World !");
+  * vga_graphics_init();
+    vga_graphics_clear_color(CYAN); 
+    draw_string(10, 10, BLACK, "GUIOS");
+    init_vga(WHITE,BLACK);
+    about();
+    test_input();
+    printf("Hello World !");
  */
  
 
@@ -24,12 +24,12 @@ void kmain(unsigned long magic, unsigned long addr)
 
 {
 	 
-	  init_vga(WHITE,BLACK);
+	  
 
     MULTIBOOT_INFO *mboot_info;
     uint32 i;
-
-    console_init(COLOR_WHITE, COLOR_BLACK);
+	init_vga(WHITE,BLACK);
+    
     printf("magic: 0x%x\n", magic);
     if(magic == MULTIBOOT_BOOTLOADER_MAGIC) {
         mboot_info = (MULTIBOOT_INFO *)addr;
