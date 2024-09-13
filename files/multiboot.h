@@ -4,7 +4,7 @@
 #include "types.h"
 
 #define MULTIBOOT_MAGIC_HEADER      0x1BADB002
-#define MULTIBOOT_BOOTLOADER_MAGIC  0x2BADB002
+#define MULTIBOOT_BOOTLOADER_MAGIC  0x10040cbc //0x2BADB002
 
 /* The Multiboot header. */
 typedef struct {
