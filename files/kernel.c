@@ -1,5 +1,5 @@
 #include "kernel.h"
-#include "multiboot.h"
+
 /**
   * vga_disable_cursor();	
   * vga_set_cursor_pos(20, 10);
@@ -22,8 +22,9 @@
 /** The main function that `boot.s` jumps to. */
 void kmain()
 
-{
+{	init_vga(WHITE,BLACK);
 	printf("Hello World !"); 
+	test_input();
 	  
 }
 
