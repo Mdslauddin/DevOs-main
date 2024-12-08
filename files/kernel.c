@@ -23,7 +23,8 @@
 void kmain()
 
 {	init_vga(WHITE,BLACK);
-	print_prompt(); 
+	print_prompt();
+	help(); 
 	init_keyboard();
 	  
 }

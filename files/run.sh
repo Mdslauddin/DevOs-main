@@ -33,8 +33,12 @@ gcc -m32 -c io.c -o io.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile terminal.c file
 gcc -m32 -c terminal.c -o terminal.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+
+#compile help.c file
+gcc -m32 -c help.c -o help.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

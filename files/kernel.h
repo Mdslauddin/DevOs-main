@@ -19,6 +19,7 @@
 #include "stdio.h" // printf
 #include "io.h"
 #include "terminal.h"
+#include "help.h" // help()
 
 
 #endif /* KERNEL_H */

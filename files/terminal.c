@@ -3,7 +3,7 @@
 uint32 terminal_row;
 uint32 terminal_column;
 
-
+void terminal_scroll()
 
 int get_terminal_row(void)
 {
