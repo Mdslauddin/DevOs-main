@@ -13,7 +13,7 @@
     draw_string(10, 10, BLACK, "GUIOS");
     init_vga(WHITE,BLACK);
     about();
-    test_input();
+    init_keyboard();
     printf("Hello World !");
  */
  
@@ -24,7 +24,7 @@ void kmain()
 
 {	init_vga(WHITE,BLACK);
 	printf("Hello World !"); 
-	test_input();
+	init_keyboard();
 	  
 }
 

@@ -93,7 +93,7 @@ char get_ascii_char(uint8 key_code)
 
 }
 
-void test_input()
+void init_keyboard()
 {
 		char ch = 0;
 		char keycode = 0;
