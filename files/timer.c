@@ -31,5 +31,19 @@ void init_pit(void)
 }
 
 
+struct timer_struct *timer_alloc(void)
+
+{
+  int i;
+ for(i = 0; i< MAX_TIMER; i++){
+   if(timerctl.timers0[i].flags == 0 ) {
+     timerctl.timers0[i].flags = TIMER_FLAGS_ALLOC;
+	timerctl.timers0[i].flags2 = 0;
+	return &timerctl.timers0[i];
+    }
+  }
+ return 0;
+}
+
 
 
