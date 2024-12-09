@@ -22,6 +22,7 @@
 #include "help.h" // help()
 #include "interrupt.h" // init_pic()
 #include "timer.h" // init_pit()
+#include "rtc.h"
 
 
 #endif /* KERNEL_H */

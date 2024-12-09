@@ -31,6 +31,8 @@ void kmain()
 	print_prompt();
   	init_pic();
 	init_pit();
+	rtc_date();
+	rtc_time();
 	init_keyboard();
 
 	
