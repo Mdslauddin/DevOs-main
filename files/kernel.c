@@ -15,17 +15,30 @@
     about();
     init_keyboard();
     printf("Hello World !");
+    help(); 
  */
  
-
+#define BUFFER_SIZE 1024
 
 /** The main function that `boot.s` jumps to. */
 void kmain()
 
-{	init_vga(WHITE,BLACK);
+{	
+	char buffer[BUFFER_SIZE];
+	uint8 byte;
+	init_vga(WHITE,BLACK);
+	
+	
+	// init_keyboard();
+
+	strcpy(&buffer[strlen(buffer)], "");
 	print_prompt();
-	help(); 
-	init_keyboard();
+	while (TRUE)
+	{
+          while (byte = init_keyboard())
+   
+      }
+        
 	  
 }
 

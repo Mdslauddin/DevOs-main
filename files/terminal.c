@@ -4,9 +4,10 @@
 uint32 terminal_row;
 uint32 terminal_column;
 uint32 *terminal_buffer;
+uint32 terminal_color;
 
 
-static inline uint16_t make_vgaentry(char c, uint8 color)
+static inline uint16 make_vgaentry(char c, uint8 color)
 {
     uint16 c16 = c;
     uint16 color16 = color;
@@ -32,7 +33,7 @@ void terminal_scroll()
 
 void terminal_putentryat(char c, uint8 color, uint32 x, uint32 y)
 {
-    const uint32_t index = y * VGA_WIDTH + x;
+    const uint32 index = y * VGA_WIDTH + x;
     terminal_buffer[index] = make_vgaentry(c, color);
 }
 
