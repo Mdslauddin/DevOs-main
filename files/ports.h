@@ -18,19 +18,19 @@
 
 
 /* Input Operations */
-// (inb,  port_byte_in, inportb)
+// (inb,  port_byte_in, inportb, io_in8)
 unsigned char  inb(unsigned short port); // Read a byte from the specified port.
-// (inw, port_word_in, inports)
+// (inw, port_word_in, inports, io_in16)
 unsigned short inw(unsigned short port); // Read a word (2 bytes) from the specified port.
-// (inl, inportl)
+// (inl, inportl, io_in32)
 unsigned int   inl(unsigned short port); // Read a long word (4 bytes) from the specified port.
 
 /* Ouput Operations */
-// (outb, port_byte_out, outportb)
+// (outb, port_byte_out, outportb, io_out8)
 void outb(unsigned short port, unsigned char data); // Write a byte to the specified port.
-// (outw, port_word_out, outports )
+// (outw, port_word_out, outports, io_out16 )
 void outw(unsigned short port, unsigned short data); // Write a word (2 bytes) to the specified port.
-// (outl, outportl )
+// (outl, outportl. io_out32 )
 void outl(unsigned short port, unsigned int value); // Write a long word (4 bytes) to the specified port.
 
 
