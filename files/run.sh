@@ -40,8 +40,11 @@ gcc -m32 -c help.c -o help.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile interrupt.c file
 gcc -m32 -c interrupt.c -o interrupt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+#compile timer.c file
+gcc -m32 -c timer.c -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o interrupt.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o interrupt.o timer.o  -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
