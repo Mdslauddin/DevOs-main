@@ -29,8 +29,7 @@ void kmain()
 	init_vga(WHITE,BLACK);
 	
 	print_prompt();
-  init_pic();
-  init_pit();
+  init_pic()
 	init_keyboard();
 
 	
