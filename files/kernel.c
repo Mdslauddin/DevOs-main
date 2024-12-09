@@ -24,20 +24,16 @@
 void kmain()
 
 {	
-	char buffer[BUFFER_SIZE];
-	uint8 byte;
+	
+	
 	init_vga(WHITE,BLACK);
 	
-	
-	// init_keyboard();
-
-	strcpy(&buffer[strlen(buffer)], "");
 	print_prompt();
-	while (TRUE)
-	{
-          while (byte = init_keyboard())
-   
-      }
+	 init_keyboard();
+
+	
+	
+	
         
 	  
 }
