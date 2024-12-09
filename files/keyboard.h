@@ -1,6 +1,9 @@
 #ifndef KEYBOARD_H
 #define KEYBOARD_H
+
 #include "types.h"
+
+
 #define KEYBOARD_PORT 0x60
 
 #define KEY_A 0x1E
@@ -85,5 +88,6 @@
 
 
 char get_ascii_char(uint8 key_code);
+void keyboard_handler();
 void init_keyboard();
 #endif
