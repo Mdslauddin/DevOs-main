@@ -20,6 +20,7 @@
 #include "io.h"
 #include "terminal.h"
 #include "help.h" // help()
+#include "interrupt.h" // init_pic()
 
 
 #endif /* KERNEL_H */
