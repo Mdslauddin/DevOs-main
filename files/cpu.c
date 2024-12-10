@@ -1,4 +1,6 @@
 #include "vga.h" // print_string
+#include "cpu.h"
+
 
 void cpuid(uint32 value, uint32 *eax, uint32 *ebx, unsigned int *ecx, uint32 *edx)
 {
@@ -104,7 +106,7 @@ void cpuid_test()
 }
 
 
-#include "cpu.h"
+
 
 char* vendors[] = {
 	"GenuineIntel",
