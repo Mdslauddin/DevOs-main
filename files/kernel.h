@@ -23,6 +23,7 @@
 #include "interrupt.h" // init_pic()
 #include "timer.h" // init_pit()
 #include "rtc.h"
+#include "serial.h" // setup_serial()
 
 
 #endif /* KERNEL_H */
