@@ -43,7 +43,6 @@ gcc -m32 -c interrupt.c -o interrupt.o -std=gnu99 -ffreestanding -O2 -Wall -Wext
 #compile timer.c file
 gcc -m32 -c timer.c -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-
 #compile rtc.c file
 gcc -m32 -c rtc.c -o rtc.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
