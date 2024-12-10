@@ -41,3 +41,19 @@
 - ext4
 - f2fs
 - fat
+
+
+# Types of File Systems!
+
+/* Here are some common types of file systems: */
+
+**Disk-Based File Systems**
+
+1. **EXT2/EXT3/EXT4:** Linux file systems, with EXT4 being the most recent and widely used.
+2. **NTFS:** Windows file system, introduced with Windows NT.
+3. **HFS+:** macOS file system, introduced with Mac OS 8.1
+4. **FAT32/exFAT:** Windows file systems, used for removable media and legacy systems.
+
+
+**Flash-Based File Systems**
+
