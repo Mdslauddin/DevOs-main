@@ -116,7 +116,7 @@ char* vendors[] = {
 
 char* cpuid_name()
 {
-	uint32_t magic, blank;
+	uint32 magic, blank;
 	cpu_id(0, blank, magic, blank, blank);
 
 	switch(magic)
