@@ -25,5 +25,7 @@
 #include "rtc.h"
 #include "serial.h" // setup_serial()
 
+#include "gdt.h"
+
 
 #endif /* KERNEL_H */

@@ -50,8 +50,12 @@ gcc -m32 -c rtc.c -o rtc.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c serial.c -o serial.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
+#compile gdt.c file
+gcc -m32 -c gdt.c -o gdt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o interrupt.o timer.o rtc.o  serial.o   -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o interrupt.o timer.o rtc.o  serial.o gdt.o  -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

@@ -29,12 +29,14 @@ void kmain()
 	init_vga(WHITE,BLACK);
 	
 	print_prompt();
+  init_keyboard();
   init_pic();
 	init_pit();
 	rtc_date();
 	rtc_time();
   setup_serial();
-	init_keyboard();
+  gdt_install();
+	
 
 	
 	
