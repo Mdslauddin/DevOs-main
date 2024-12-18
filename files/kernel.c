@@ -35,7 +35,7 @@ void kmain()
 	rtc_date();
 	rtc_time();
   setup_serial();
-  gdt_install();
+  
 	
 
 	
