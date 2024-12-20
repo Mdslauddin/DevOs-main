@@ -26,5 +26,7 @@
 #include "serial.h" // setup_serial()
 #include "heap.h"  // heap_init()
 #include "pageing.h" //  paging_init
+#include "scheduler.h"
+#include "process.h"
 
 #endif /* KERNEL_H */

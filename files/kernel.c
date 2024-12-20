@@ -37,7 +37,10 @@ void kmain()
   setup_serial();
   
   heap_init();
-  paging_init();
+  // paging_init();
+  process_init();
+  scheduler_init();
+
 	
 
 	
