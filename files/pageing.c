@@ -1,4 +1,4 @@
-#include "paging.h"
+#include "pageing.h"
 #include "heap.h"
 
 int create_page_entry(int base_address, char present, char writable, 
