@@ -1,32 +1,37 @@
+/**
+ * Global Descriptor Table(GDT) setup
+ */
+
 #ifndef GDT_H
 #define GDT_H
 
-#define KERNEL_CODE_SEGMENT	0x08
-#define KERNEL_DATA_SEGMENT	0x10
-#define USER_CODE_SEGMENT	0x18
-#define USER_DATA_SEGMENT	0x20
+#include "types.h"
 
-/* Defines a GDT entry. We say packed, because it prevents the
-*  compiler from doing things that it thinks is best: Prevent
-*  compiler "optimization" by packing */
-struct gdt_entry
-{
-    unsigned short limit_low;
-    unsigned short base_low;
-    unsigned char base_middle;
-    unsigned char access;
-    unsigned char granularity;
-    unsigned char base_high;
-} __attribute__((packed));
+#define NO_GDT_DESCRIPTORS     8
 
-/* Special pointer which includes the limit: The max bytes
-*  taken up by the GDT, minus 1. Again, this NEEDS to be packed */
-struct gdt_ptr
-{
-    unsigned short limit;
-    unsigned int base;
-} __attribute__((packed));
+typedef struct {
+    uint16 segment_limit;  // segment limit first 0-15 bits
+    uint16 base_low;       // base first 0-15 bits
+    uint8 base_middle;     // base 16-23 bits
+    uint8 access;          // access byte
+    uint8 granularity;     // high 4 bits (flags) low 4 bits (limit 4 last bits)(limit is 20 bit wide)
+    uint8 base_high;       // base 24-31 bits
+} __attribute__((packed)) GDT;
 
-void gdt_install();
+typedef struct {
+    uint16 limit;       // limit size of all GDT segments
+    uint32 base_address;  // base address of the first GDT segment
+} __attribute__((packed)) GDT_PTR;
+
+// asm gdt functions, define in load_gdt.asm
+extern void load_gdt(uint32 gdt_ptr);
+
+/**
+ * fill entries of GDT 
+ */
+void gdt_set_entry(int index, uint32 base, uint32 limit, uint8 access, uint8 gran);
+
+// initialize GDT
+void gdt_init();
 
 #endif
