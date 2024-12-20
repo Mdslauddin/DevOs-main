@@ -24,7 +24,7 @@
 #include "timer.h" // init_pit()
 #include "rtc.h"
 #include "serial.h" // setup_serial()
-
-
+#include "heap.h"  // heap_init()
+#include "pageing.h" //  paging_init
 
 #endif /* KERNEL_H */

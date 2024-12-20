@@ -36,6 +36,8 @@ void kmain()
 	rtc_time();
   setup_serial();
   
+  heap_init();
+  paging_init();
 	
 
 	
