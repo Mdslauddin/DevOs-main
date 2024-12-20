@@ -8,6 +8,6 @@
 unsigned int base_heap;
 
 void heap_init();
-int kalloc(int); // stands for Kernel Allocate
+int kalloc(unsigned int); // stands for Kernel Allocate
 
 #endif
