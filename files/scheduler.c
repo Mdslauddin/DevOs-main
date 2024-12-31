@@ -62,6 +62,5 @@ void scheduler(int eip, int edi, int esi, int ebp, int esp, int ebx,
 }
 
 void run_next_process() {
-    asm("sti; \ 
-         jmp *%0" : : "r" (next_process->context.eip) );
+    asm("sti; jmp *%0" : : "r" (next_process->context.eip) );
 }

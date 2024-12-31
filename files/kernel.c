@@ -38,7 +38,7 @@ void kmain()
   
   heap_init();
   // paging_init();
-  process_init();
+  //process_init();
   scheduler_init();
 
 	
