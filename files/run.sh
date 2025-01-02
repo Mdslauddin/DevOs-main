@@ -1,6 +1,6 @@
 #assemble boot.s file
 as --32 boot.s -o boot.o
-
+as --32 interrupt.s -o interrupt.o
 
 # compile kernel.c file
 gcc -m32 -c kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -49,13 +49,8 @@ gcc -m32 -c rtc.c -o rtc.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile serial.c file
 gcc -m32 -c serial.c -o serial.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-
-#compile gdt.c file
-# gcc -m32 -c gdt.c -o gdt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
 #compile heap.c file
 gcc -m32 -c heap.c -o heap.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
 
 #compile pageing.c file
 #gcc -m32 -c pageing.c -o pageing.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -69,8 +64,16 @@ gcc -m32 -c scheduler.c -o scheduler.o -std=gnu99 -ffreestanding -O2 -Wall -Wext
 #compile util.c file
 gcc -m32 -c util.c -o util.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+
+#compile idt.c file
+gcc -m32 -c idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+
+#compile isr.c file
+# gcc -m32 -c isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o interrupt.o timer.o rtc.o  serial.o  heap.o  scheduler.o util.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o cpu.o bitmap.o keyboard.o stdio.o io.o terminal.o help.o interrupt.o timer.o rtc.o  serial.o  heap.o  scheduler.o util.o interrupt.o idt.o isr.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
