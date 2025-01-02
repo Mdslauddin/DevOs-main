@@ -2,7 +2,7 @@
 #define UTIL_H
 
 #include "types.h"
-
+#include <stdbool.h>
 #define low_16(address) (uint16)((address) & 0xFFFF)
 #define high_16(address) (uint16)(((address) >> 16) & 0xFFFF)
 
