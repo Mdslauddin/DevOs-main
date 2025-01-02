@@ -1,7 +1,7 @@
 #include "ports.h"
 #include "keyboard.h"
 #include "vga.h"
-#include "isr.h"
+
 
 char get_input_keycode()
 {
@@ -114,10 +114,5 @@ void init_keyboard()
 
 }
 
-/*
-void keyboard_init()
-{
-  isr_register_interrupt_handler(IRQ_BASE + 1, keyboard_handler)
-}
-*/
+
 
