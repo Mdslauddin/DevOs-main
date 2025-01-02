@@ -6,30 +6,34 @@
 
 #include "types.h"
 
-#define NO_IDT_DESCRIPTORS     256
+/* Segment selectors */
+#define KERNEL_CS 0x08
 
+/* How every interrupt gate (handler) is defined */
 typedef struct {
-    uint16 base_low;          // lower 16 bits 0-15 of the address to jump to when this interrupt fires
-    uint16 segment_selector;  // code segment selector in GDT
-    uint8 zero;               // unused, always be zero
-    uint8 type;               // types trap, interrupt gates
-    uint16 base_high;         // upper 16 bits 16-31 of the address to jump to
-} __attribute__((packed)) IDT;
+    uint16 low_offset; /* Lower 16 bits of handler function address */
+    uint16 sel; /* Kernel segment selector */
+    uint8 always0;
+    /* First byte
+     * Bit 7: "Interrupt is present"
+     * Bits 6-5: Privilege level of caller (0=kernel..3=user)
+     * Bit 4: Set to 0 for interrupt gates
+     * Bits 3-0: bits 1110 = decimal 14 = "32 bit interrupt gate" */
+    uint8 flags;
+    uint16 high_offset; /* Higher 16 bits of handler function address */
+} __attribute__((packed)) idt_gate_t;
 
+/* A pointer to the array of interrupt handlers.
+     * Assembly instruction 'lidt' will read it */
 typedef struct {
-    uint16 limit;         // limit size of all IDT segments
-    uint32 base_address;  // base address of the first IDT segment
-} __attribute__((packed)) IDT_PTR;
+    uint16 limit;
+    uint32 base;
+} __attribute__((packed)) idt_register_t;
 
+#define IDT_ENTRIES 256
 
-// asm gdt functions, define in load_idt.asm
-extern void load_idt(uint32 idt_ptr);
+void set_idt_gate(int n, uint32 handler);
 
-/**
- * fill entries of IDT 
- */
-void idt_set_entry(int index, uint32 base, uint16 seg_sel, uint8 flags);
-
-void idt_init();
+void load_idt();
 
 #endif
