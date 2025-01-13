@@ -140,7 +140,7 @@ void print_binary(uint32 num)
 
 
 
-int strlen(char s[]) {
+int my_strlen(char s[]) {
     int i = 0;
     while (s[i] != '\0') ++i;
     return i;
@@ -148,7 +148,7 @@ int strlen(char s[]) {
 
 void reverse(char s[]) {
     int c, i, j;
-    for (i = 0, j = strlen(s)-1; i < j; i++, j--) {
+    for (i = 0, j = my_strlen(s)-1; i < j; i++, j--) {
         c = s[i];
         s[i] = s[j];
         s[j] = c;

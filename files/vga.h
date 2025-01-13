@@ -94,7 +94,7 @@ extern void print_char(char);
 extern void print_string(char *str);
 extern void print_int(int);
 extern void print_binary(uint32 num);
-extern int strlen(char s[]);
+extern int my_strlen(char s[]);
 extern void reverse(char s[]);
 extern void int_to_ascii(int n, char str[]);
 
