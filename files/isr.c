@@ -2,6 +2,7 @@
 #include "idt.h"
 #include "ports.h"
 #include "vga.h"
+#include "timer.h"
 
 isr_t interrupt_handlers[256];
 
