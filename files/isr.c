@@ -1,7 +1,7 @@
 #include "isr.h"
 #include "idt.h"
 #include "ports.h"
-
+#include "vga.h"
 
 isr_t interrupt_handlers[256];
 
@@ -113,30 +113,38 @@ char *exception_messages[] = {
         "Reserved"
 };
 
-void isr_handler(registers_t *r) {
+void isr_handler(registers_t r) {
     print_string("received interrupt: ");
     char s[3];
-    int_to_string(r->int_no, s);
-    print_string(s);
-    print_nl();
-    print_string(exception_messages[r->int_no]);
-    print_nl();
+    int_to_ascii(r.int_no, s);
+   print_string(s);
+    print_string("\n");
+   print_string(exception_messages[r.int_no]);
+   print_string("\n");
 }
 
 void register_interrupt_handler(uint8 n, isr_t handler) {
     interrupt_handlers[n] = handler;
 }
 
-void irq_handler(registers_t *r) {
+void irq_handler(registers_t r) {
+    /* After every interrupt we need to send an EOI to the PICs
+     * or they will not send another interrupt again */
+    if (r.int_no >= 40) outb(0xA0, 0x20); /* slave */
+    outb(0x20, 0x20); /* master */
+
     /* Handle the interrupt in a more modular way */
-    if (interrupt_handlers[r->int_no] != 0) {
-        isr_t handler = interrupt_handlers[r->int_no];
+    if (interrupt_handlers[r.int_no] != 0) {
+        isr_t handler = interrupt_handlers[r.int_no];
         handler(r);
     }
+}
 
-    // EOI
-    if (r->int_no >= 40) {
-        outb(0xA0, 0x20); /* follower */
-    }
-    outb(0x20, 0x20); /* leader */
+void irq_install() {
+    /* Enable interruptions */
+    asm volatile("sti");
+    /* IRQ0: timer */
+    init_timer(50);
+    /* IRQ1: keyboard */
+    init_keyboard();
 }
