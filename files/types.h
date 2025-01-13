@@ -40,4 +40,9 @@ typedef sint32 sdword; // sdigned dword
 typedef uint64 quadword; // long -> 8bytes
 typedef sint64 squadword; // signed quadword
 
+
+#define low_16(address) (uint16)((address) & 0xFFFF)
+#define high_16(address) (uint16)(((address) >> 16) & 0xFFFF)
+
+
 #endif
