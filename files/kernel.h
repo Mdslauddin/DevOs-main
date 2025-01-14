@@ -19,6 +19,8 @@ void user_input(char *input);
 #include "terminal.h"
 #include "isr.h"
 #include "idt.h"
+#include "kbd.h"
+#include "timer.h"
 
 
 #endif /* KERNEL_H */

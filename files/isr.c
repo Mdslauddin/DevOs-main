@@ -3,6 +3,7 @@
 #include "ports.h"
 #include "vga.h"
 #include "timer.h"
+#include "kbd.h"
 
 isr_t interrupt_handlers[256];
 
@@ -72,7 +73,7 @@ void isr_install() {
     set_idt_gate(46, (uint32)irq14);
     set_idt_gate(47, (uint32)irq15);
 
-    load_idt(); // Load with ASM
+    set_idt(); // Load with ASM
 }
 
 /* To print the message which defines every exception */
