@@ -2,7 +2,7 @@
 #include "ports.h"
 #include "types.h"
 #include "isr.h"
-
+#include "vga.h"
 #include "screen.h"
 #include "../libc/string.h"
 #include "../kernel/kernel.h"
@@ -32,9 +32,9 @@ static void keyboard_callback(registers_t regs) {
     if (scancode > SC_MAX) return;
     if (scancode == BACKSPACE) {
         backspace(key_buffer);
-        kprint_backspace();
+        print_new_line();
     } else if (scancode == ENTER) {
-        kprint("\n");
+        print_string("\n");
         user_input(key_buffer); /* kernel-controlled function */
         key_buffer[0] = '\0';
     } else {
@@ -42,7 +42,7 @@ static void keyboard_callback(registers_t regs) {
         /* Remember that kprint only accepts char[] */
         char str[2] = {letter, '\0'};
         append(key_buffer, letter);
-        kprint(str);
+        print_string(str);
     }
     UNUSED(regs);
 }

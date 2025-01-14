@@ -8,6 +8,8 @@
   *
  */
 
+void user_input(char *input);
+
 #include "vga.h" // init_vga(WHITE, BLACK);
 #include "bitmap.h" 
 #include "keyboard.h"

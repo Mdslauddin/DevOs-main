@@ -97,6 +97,12 @@ extern void print_binary(uint32 num);
 extern int my_strlen(char s[]);
 extern void reverse(char s[]);
 extern void int_to_ascii(int n, char str[]);
+extern void append(char s[], char n);
+extern void backspace(char s[]);
+extern int my_strcmp(char s1[], char s2[]);
+void kprint_backspace();
+
+
 
 void vga_set_cursor_pos(uint8 x, uint8 y);
 void vga_disable_cursor();

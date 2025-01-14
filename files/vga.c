@@ -172,6 +172,43 @@ void int_to_ascii(int n, char str[]) {
 
 
 
+void append(char s[], char n) {
+    int len = my_strlen(s);
+    s[len] = n;
+    s[len+1] = '\0';
+}
+
+
+
+void backspace(char s[]) {
+    int len = my_strlen(s);
+    s[len-1] = '\0';
+}
+
+
+/* Returns <0 if s1<s2, 0 if s1==s2, >0 if s1>s2 */
+
+int my_strcmp(char s1[], char s2[]) {
+    int i;
+    for (i = 0; s1[i] == s2[i]; i++) {
+        if (s1[i] == '\0') return 0;
+    }
+    return s1[i] - s2[i];
+}
+
+
+
+/*
+void kprint_backspace() {
+    int offset = get_cursor_offset()-2;
+    int row = get_offset_row(offset);
+    int col = get_offset_col(offset);
+    print_char(0x08, col, row, WHITE_ON_BLACK);
+}
+
+*/
+
+
 
 
 /**
