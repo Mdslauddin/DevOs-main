@@ -17,6 +17,8 @@ void user_input(char *input);
 #include "stdio.h" // printf
 #include "io.h"
 #include "terminal.h"
+#include "isr.h"
+#include "idt.h"
 
 
 #endif /* KERNEL_H */

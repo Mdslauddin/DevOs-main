@@ -3,9 +3,8 @@
 #include "types.h"
 #include "isr.h"
 #include "vga.h"
-#include "screen.h"
-#include "../libc/string.h"
-#include "../kernel/kernel.h"
+#include "kernel.h" // user_input
+
 
 #define BACKSPACE 0x0E
 #define ENTER 0x1C

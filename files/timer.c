@@ -1,7 +1,7 @@
 #include "timer.h"
 #include "isr.h"
 #include "ports.h"
-#include "../libc/function.h"
+
 
 uint32 tick = 0;
 
