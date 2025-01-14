@@ -1,4 +1,4 @@
-#include "terminal.h"
+#include "tty.h"
 
 
 uint32 terminal_row;

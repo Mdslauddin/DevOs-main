@@ -24,8 +24,8 @@ gcc -m32 -c stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile io.c file
 gcc -m32 -c io.c -o io.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-#compile terminal.c file
-gcc -m32 -c terminal.c -o terminal.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+#compile tty.c file
+gcc -m32 -c tty.c -o tty.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 #compile idt.c file
@@ -41,7 +41,7 @@ gcc -m32 -c timer.c -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c kbd.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o io.o terminal.o  idt.o isr.o interrupt.o timer.o kbd.o  -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o io.o tty.o  idt.o isr.o interrupt.o timer.o kbd.o  -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
