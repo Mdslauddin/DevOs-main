@@ -8,14 +8,14 @@
   *
  */
 
-void user_input(char *input);
+
 
 #include "vga.h" // init_vga(WHITE, BLACK);
 #include "bitmap.h" 
 #include "ports.h"
 #include "stdio.h" // printf
 #include "io.h"
-#include "terminal.h"
+#include "tty.h"
 #include "isr.h"
 #include "idt.h"
 #include "kbd.h"

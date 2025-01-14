@@ -1,5 +1,5 @@
 #include "io.h"
-#include "terminal.h" // get_terminal_row / col
+#include "tty.h" // get_terminal_row / col
 #include "ports.h" // outb
 
 void shutdown()

@@ -1,4 +1,4 @@
-#include "keyboard.h"
+#include "kbd.h"
 #include "ports.h"
 #include "types.h"
 #include "isr.h"
@@ -23,6 +23,18 @@ const char sc_ascii[] = { '?', '?', '1', '2', '3', '4', '5', '6',
         'U', 'I', 'O', 'P', '[', ']', '?', '?', 'A', 'S', 'D', 'F', 'G', 
         'H', 'J', 'K', 'L', ';', '\'', '`', '?', '\\', 'Z', 'X', 'C', 'V', 
         'B', 'N', 'M', ',', '.', '/', '?', '?', '?', ' '};
+
+ void user_input(char *input) {
+    if (my_strcmp(input, "END") == 0) {
+        print_string("Stopping the CPU. Bye!\n");
+        asm volatile("hlt");
+    }
+    print_string("You said: ");
+    print_string(input);
+    print_string("\n> ");
+}
+
+
 
 static void keyboard_callback(registers_t regs) {
     /* The PIC leaves us the scancode in port 0x60 */
