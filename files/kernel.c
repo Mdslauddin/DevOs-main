@@ -12,8 +12,8 @@ void kmain()
     isr_install();
 	irq_install();
 	init_vga(WHITE,BLACK);
-	print_prompt();
-  	init_keyboard();
+	// print_prompt();
+  	// init_keyboard();
   
 
 	
