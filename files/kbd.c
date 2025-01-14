@@ -44,6 +44,7 @@ static void keyboard_callback(registers_t regs) {
     if (scancode == BACKSPACE) {
         backspace(key_buffer);
         print_new_line();
+	print_string("New Line");
     } else if (scancode == ENTER) {
         print_string("\n");
         user_input(key_buffer); /* kernel-controlled function */
@@ -60,4 +61,5 @@ static void keyboard_callback(registers_t regs) {
 
 void init_keyboard() {
    register_interrupt_handler(IRQ1, keyboard_callback); 
+  
 }
