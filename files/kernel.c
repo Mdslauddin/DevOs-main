@@ -8,12 +8,12 @@ void kmain()
 
 {	
 	
-	
-    isr_install();
+	printf("Welcome MYOS");
+    // isr_install();
 	irq_install();
 	init_vga(WHITE,BLACK);
 	// print_prompt();
-  	// init_keyboard();
+  	 init_keyboard();
   
 
 	
