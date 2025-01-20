@@ -9,10 +9,10 @@ void kmain()
     
 	init_vga(WHITE,BLACK);
 	print_string("Welcome MYOS");
-	//isr_install();
-	//irq_install();
+	isr_install();
+	irq_install();
 	// print_prompt();
-  	 init_keyboard();
+  	// init_keyboard();
   
 
 	
