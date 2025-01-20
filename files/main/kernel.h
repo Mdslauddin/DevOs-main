@@ -16,10 +16,7 @@
 #include "stdio.h" // printf
 #include "io.h"
 #include "tty.h"
-#include "isr.h"
-#include "idt.h"
-#include "kbd.h"
-#include "timer.h"
+
 
 
 #endif /* KERNEL_H */
