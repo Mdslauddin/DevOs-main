@@ -1,7 +1,7 @@
 #include "timer.h"
 #include "isr.h"
 #include "ports.h"
-
+#include "types.h"
 
 uint32 tick = 0;
 
@@ -22,9 +22,9 @@ void init_timer(uint32 freq)
     register_interrupt_handler(IRQ0, timer_callback);
 
     /* Get the PIT value: hardware clock at 1193180 Hz */
-    uint32_t divisor = 1193180 / freq;
-    uint8_t low = (uint8)(divisor & 0xFF);
-    uint8_t high = (uint8)((divisor >> 8) & 0xFF);
+    uint32 divisor = 1193180 / freq;
+    uint8 low = (uint8)(divisor & 0xFF);
+    uint8 high = (uint8)((divisor >> 8) & 0xFF);
     /* Send the command */
     outb(0x43, 0x36); /* Command port */
     outb(0x40, low);

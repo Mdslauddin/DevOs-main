@@ -1,5 +1,5 @@
 #include "idt.h"
-#include "type.h"
+#include "types.h"
 
 
 void set_idt_gate(int n, uint32 handler)
