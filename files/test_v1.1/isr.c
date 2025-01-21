@@ -1,8 +1,6 @@
-#include <stddef.h>
-#include <isr.h>
-#include <fb.h>
-
-#include <kdebug.h>
+#include "types.h"
+#include "isr.h"
+#include "vga.h"
 
 const char* exception_messages[] = {
     "Division By Zero Exception",
@@ -28,7 +26,7 @@ const char* exception_messages[] = {
 
 isr_t interrupt_handlers[256];
 
-void register_interrupt_handler(uint8_t n, isr_t handler)
+void register_interrupt_handler(uint8 n, isr_t handler)
 {
     interrupt_handlers[n] = handler;
 }
@@ -37,7 +35,7 @@ void isr_handler(registers_t regs)
 {
     kprintf("\n[Interrupt] code=%d", regs.int_no);
     if (regs.int_no < 20) {
-        kprintf("\n[Interrupt] message=%s", exception_messages[regs.int_no]);
+        print_string("\n[Interrupt] message=%s", exception_messages[regs.int_no]);
     }
 
    if (interrupt_handlers[regs.int_no] != 0) {
