@@ -1,6 +1,6 @@
 #assemble boot.s file
 as --32 boot.s -o boot.o
-
+nasm -f elf32 interrupt.asm -o int.o
 
 # compile kernel.c file
 gcc -m32 -c kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -27,10 +27,21 @@ gcc -m32 -c io.c -o io.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile tty.c file
 gcc -m32 -c tty.c -o tty.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+#compile dt.c file
+gcc -m32 -c descriptor_table.c -o dt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+#compile isr.c file
+gcc -m32 -c isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+#compile timer.c file
+gcc -m32 -c timer.c -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+#compile kbd.c file
+gcc -m32 -c kbd.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o io.o tty.o  -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o io.o tty.o dt.o int.o isr.o timer.o kbd.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

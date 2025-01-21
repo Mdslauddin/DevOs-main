@@ -1,6 +1,7 @@
 #include  "timer.h"
 #include "isr.h"
-#include <fb.h>
+#include "ports.h"
+
 
 static volatile uint32 tick = 1;
 
@@ -8,7 +9,7 @@ static void timer_callback(/*registers_t regs*/)
 {
     tick++;
     if (tick % 100 == 0) {
-        fb_update_timer(tick / 100);
+         
     }
     // TODO: scheduler
 }
@@ -27,8 +28,8 @@ void init_timer(uint32 frequency)
    outb(0x43, 0x36);
 
    // Divisor has to be sent byte-wise, so split here into upper/lower bytes.
-   uint8 l = (uint8_t)(divisor & 0xff);
-   uint8 h = (uint8_t)((divisor>>8) & 0xff);
+   uint8 l = (uint8)(divisor & 0xff);
+   uint8 h = (uint8)((divisor>>8) & 0xff);
 
    // Send the frequency divisor.
    outb(0x40, l);

@@ -2,7 +2,7 @@
 #include "descriptor_table.h"
 #include "gdt.h"
 #include "idt.h"
-#include <io.h>
+#include "io.h"
 
 #define SEGMENT_BASE    0             // Use Flat addressing
 #define SEGMENT_LIMIT   0xFFFFFFFF    // Allow it to access all of 4GB memory
@@ -43,7 +43,7 @@ static void init_gdt()
     gdt_set_gate(3, SEGMENT_BASE, SEGMENT_LIMIT, 0xFA, 0xCF); // User mode code segment
     gdt_set_gate(4, SEGMENT_BASE, SEGMENT_LIMIT, 0xF2, 0xCF); // User mode data segment
 
-    gdt_flush((uint32)&gdt_ptr);
+    //gdt_flush((uint32)&gdt_ptr);
 }
 
 static void idt_set_gate(uint8 num, uint32 base, uint16 sel, uint8 flags)
@@ -128,7 +128,7 @@ static void init_idt()
     idt_set_gate(47, (uint32)irq15, 0x08, 0x8E);
 
     // Load IDT
-    idt_flush((uint32)&idt_ptr);
+    //idt_flush((uint32)&idt_ptr);
 }
 
 void init_descriptor_tables()
