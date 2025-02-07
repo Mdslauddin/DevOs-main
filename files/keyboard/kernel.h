@@ -16,7 +16,7 @@
 #include "stdio.h" // printf
 #include "io.h"
 #include "tty.h"
-
+#include "kbd.h"
 
 
 #endif /* KERNEL_H */

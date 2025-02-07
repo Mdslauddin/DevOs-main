@@ -9,7 +9,7 @@ void kmain()
     
 	init_vga(WHITE,BLACK);
 	print_string("Welcome to MYOS");
-	
+	keyboard_handler();
   
 
 	

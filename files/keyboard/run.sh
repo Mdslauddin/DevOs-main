@@ -1,6 +1,6 @@
 #assemble boot.s file
 as --32 boot.s -o boot.o
-
+as --32 interrupt.s -o interrupt.o
 
 # compile kernel.c file
 gcc -m32 -c kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -27,10 +27,12 @@ gcc -m32 -c io.c -o io.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile tty.c file
 gcc -m32 -c tty.c -o tty.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+#compile kbd.c file
+gcc -m32 -c kbd.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o io.o tty.o  -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o io.o tty.o kbd.o interrupt.o  -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
