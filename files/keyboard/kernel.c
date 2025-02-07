@@ -8,10 +8,7 @@ void kmain()
     
     
 	init_vga(WHITE,BLACK);
-	print_string("Welcome MYOS");
-	init_descriptor_tables();	
-	init_timer(100);
-	init_keyboard();
+	print_string("Welcome to MYOS");
 	
   
 

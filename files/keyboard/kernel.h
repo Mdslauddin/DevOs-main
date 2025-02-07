@@ -16,9 +16,6 @@
 #include "stdio.h" // printf
 #include "io.h"
 #include "tty.h"
-#include "timer.h"
-#include "descriptor_table.h"
-#include "kbd.h"
 
 
 
