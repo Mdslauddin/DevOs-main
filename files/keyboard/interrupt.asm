@@ -40,12 +40,8 @@ start:
 
 ; IDT Entry for IRQ 1 (keyboard)
 idt:
-    dw keyboard_handler  ; Low 16 bits of the handler address
-    dw 0x08              ; Code segment selector
-    db 0x00              ; Reserved
-    db 0x8E              ; Present, DPL=00, 32-bit interrupt gate
-    dw 0x0000            ; High 16 bits of the handler address
-
+    dd 0 ; Define 32-bit 
+    dd 0
 idtr:
     dw 0x800             ; Limit (size of IDT)
     dd idt               ; Base address of IDT

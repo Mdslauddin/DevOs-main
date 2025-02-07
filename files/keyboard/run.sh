@@ -1,6 +1,6 @@
 #assemble boot.s file
 as --32 boot.s -o boot.o
-as --32 interrupt.s -o interrupt.o
+nasm -f elf32 interrupt.asm -o interrupt.o
 
 # compile kernel.c file
 gcc -m32 -c kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra

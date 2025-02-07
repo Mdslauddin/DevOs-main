@@ -2,6 +2,19 @@
 # include "ports.h"
 #include "vga.h"
 
+
+// Convert scan code to ASCII (basic mapping)
+char scancode_to_ascii(uint8 scancode) {
+    static const char keyboard_map[] = {
+        0, 0, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 0,
+        0, 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\n',
+        0, 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', '\'', '`', 0,
+        '\\', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 0, '*', 0, ' '
+    };
+    return keyboard_map[scancode];
+}
+
+
 // Function to handle keyboard input
 void keyboard_handler() {
     // Read the scan code from the keyboard's data port
@@ -23,14 +36,4 @@ void keyboard_handler() {
 }
 
 
-// Convert scan code to ASCII (basic mapping)
-char scancode_to_ascii(uint8 scancode) {
-    static const char keyboard_map[] = {
-        0, 0, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 0,
-        0, 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\n',
-        0, 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', '\'', '`', 0,
-        '\\', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 0, '*', 0, ' '
-    };
-    return keyboard_map[scancode];
-}
 
