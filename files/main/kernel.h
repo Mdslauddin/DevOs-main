@@ -14,8 +14,7 @@
 #include "bitmap.h" 
 #include "ports.h"
 #include "stdio.h" // printf
-#include "io.h"
-#include "tty.h"
+
 
 
 

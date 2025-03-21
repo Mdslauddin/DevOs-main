@@ -8,7 +8,8 @@ void kmain()
     
     
 	init_vga(WHITE,BLACK);
-	print_string("Welcome to MYOS");
+	printf("Welcome to MYOS");
+	
 	
   
 
