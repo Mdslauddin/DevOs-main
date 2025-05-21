@@ -14,7 +14,7 @@
 #include "bitmap.h" 
 #include "ports.h"
 #include "stdio.h" // printf
-
+#include "kbd.h"
 
 
 
