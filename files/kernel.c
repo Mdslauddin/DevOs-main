@@ -7,12 +7,14 @@ void kmain()
 	
     
  
-	init_vga(WHITE,BLACK);
-
-	printf("Welcome to MYOS");
-
+	init_vga(WHITE,BLACK); // vga_graphics_init()
 	
-	   keyboard_init();
+	printf("Welcome to MYOS");
+	
+	init_keyboard();
+	
+	
+	  
 	
   
 

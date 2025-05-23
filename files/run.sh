@@ -20,8 +20,8 @@ gcc -m32 -c bitmap.c -o bitmap.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile stdio.c file
 gcc -m32 -c stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-#compile kbd.c file
-gcc -m32 -c kbd.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+#compile keyboard.c file
+gcc -m32 -c keyboard.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 #linking the kernel with kernel.o and boot.o files
