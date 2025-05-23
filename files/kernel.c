@@ -13,8 +13,10 @@ void kmain()
 	
 	init_keyboard();
 
-	// initialize gdt 
+	// interrupt
 	gdt_init();
+	idt_init();
+
 	
 	
 	  

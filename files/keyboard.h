@@ -2,7 +2,25 @@
 #define KEYBOARD_H
 
 #include "types.h"  // uint8
-#define KEYBOARD_PORT 0x60
+
+#define KEYBOARD_DATA_PORT 0x60
+#define KEYBOARD_STATUS_PORT 0x64
+#define KEYBOARD_COMMAND_PORT 0x64
+
+#define KEY_ESC 0x01
+
+#define KEY_1 0x02
+#define KEY_2 0x03
+#define KEY_3 0x04
+#define KEY_4 0x05
+#define KEY_5 0x06
+#define KEY_6 0x07
+#define KEY_7 0x08
+#define KEY_8 0x09
+#define KEY_9 0x0A
+#define KEY_0 0x0B
+
+
 
 #define KEY_A 0x1E
 #define KEY_B 0x30
@@ -32,16 +50,6 @@
 #define KEY_Z 0x2C 
 
 
-#define KEY_1 0x02
-#define KEY_2 0x03
-#define KEY_3 0x04
-#define KEY_4 0x05
-#define KEY_5 0x06
-#define KEY_6 0x07
-#define KEY_7 0x08
-#define KEY_8 0x09
-#define KEY_9 0x0A
-#define KEY_0 0x0B
 
 #define KEY_MINUS 0x0C
 #define KEY_EQUAL 0x0D
@@ -69,7 +77,7 @@
 #define KEY_DOWN 0x50
 #define KEY_END 0x4F
 #define KEY_ENTER 0x1C
-#define KEY_ESC 0x01
+// #define KEY_ESC 0x01
 #define KEY_HOME 0x47
 #define KEY_INSERT 0x52
 #define KEY_KEYPAD_5 0x4C

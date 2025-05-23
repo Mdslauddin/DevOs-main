@@ -26,7 +26,7 @@ void idt_set_entry(int index, uint32 base, uint16 seg_sel, uint8 flags)
 }
 
 
-void idt_int(){
+void idt_init(){
 	g_idt_ptr.base_address = (uint32)g_idt;
 	g_idt_ptr.limit = sizeof(g_idt) -1;
 
@@ -44,7 +44,7 @@ void idt_int(){
 	idt_set_entry(9, (uint32)exception_9, 0x08, 0x8E);
 	idt_set_entry(10, (uint32)exception_10, 0x08, 0x8E);
 
-	idt_set_entry(10, (uint32)exception_10, 0x08, 0x8E);
+	
     idt_set_entry(11, (uint32)exception_11, 0x08, 0x8E);
     idt_set_entry(12, (uint32)exception_12, 0x08, 0x8E);
     idt_set_entry(13, (uint32)exception_13, 0x08, 0x8E);
