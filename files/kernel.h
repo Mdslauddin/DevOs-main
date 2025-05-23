@@ -14,7 +14,7 @@
 #include "bitmap.h" 
 #include "ports.h"
 #include "stdio.h" // printf
-#include "keyboard.h"
+#include "kbd.h"
 #include "8259_pic.h"
 #include "gdt.h"
 #include "idt.h"

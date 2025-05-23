@@ -3,7 +3,7 @@
 #define PIT_FREQUENCY 11931820
 #define PIT_USEC 1000
 
-#include <include/ports.h>
+#include "types.h"
 
 extern uint32 timer_read_counter(void);
 
@@ -20,6 +20,6 @@ enum pit_usage
  PIT_SQUARE_WAVE = 6
 };
 
-void timer_initialize(int frequency);
+void timer_init(int frequency);
 void timer_sleep(uint16 ms);
 

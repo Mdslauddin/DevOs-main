@@ -25,7 +25,7 @@ gcc -m32 -c bitmap.c -o bitmap.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 #compile keyboard.c file
-gcc -m32 -c keyboard.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+gcc -m32 -c kbd.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 #compile 8259_pic.c file
 gcc -m32 -c 8259_pic.c -o 8259_pic.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -42,9 +42,12 @@ gcc -m32 -c idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
+# DRIVERS COMPILER 
+gcc -m32 -c drivers/timer/timer.c  -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o kbd.o 8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o kbd.o 8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o tierm.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
