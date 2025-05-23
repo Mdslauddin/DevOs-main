@@ -1,9 +1,5 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #include "initrd.h"
+#include "../../libc/string/string.h"
 
 initrd_header_t *initrd_header;     /* The header. */
 initrd_file_header_t *file_headers; /* The list of file headers. */

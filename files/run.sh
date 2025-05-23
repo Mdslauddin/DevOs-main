@@ -9,8 +9,10 @@ nasm -f elf32 cpu/irq.asm -o irq.o
 # compile kernel.c file
 gcc -m32 -c kernel/kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-# compile string.c file
+# libc Compile
 gcc -m32 -c libc/string/string.c -o string.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+gcc -m32 -c libc/stdio/stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 
 # compile ports.c file
 gcc -m32 -c drivers/ports/ports.c -o ports.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -20,9 +22,6 @@ gcc -m32 -c drivers/vga/vga.c -o vga.o -std=gnu99 -ffreestanding -O2 -Wall -Wext
 
 #compile bitmap.c file
 gcc -m32 -c gui/bitmap.c -o bitmap.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
-#compile stdio.c file
-gcc -m32 -c libc/stdio/stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 #compile 8259_pic.c file
@@ -40,15 +39,22 @@ gcc -m32 -c cpu/idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c cpu/isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
-# DRIVERS COMPILER 
+# Drivers Compile 
 gcc -m32 -c drivers/timer/timer.c  -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c drivers/serial/serial.c  -o serial.o -std=gnu99 -ffreestanding  -w -I.
 gcc -m32 -c drivers/rtc/rtc.c  -o rtc.o -std=gnu99 -ffreestanding  -w -I.
 gcc -m32 -c drivers/sound/pcspeaker.c  -o pcspeaker.o -std=gnu99 -ffreestanding  -w -I.
 
 
+# FileSystem Compile
+gcc -m32 -c fs/initrd/initrd.c  -o initrd.o -std=gnu99 -ffreestanding  -w -I.
+gcc -m32 -c fs/fs.c  -o fs.o -std=gnu99 -ffreestanding  -w -I.
+gcc -m32 -c fs/tar.c  -o tar.o -std=gnu99 -ffreestanding  -w -I.
+gcc -m32 -c fs/vfs.c  -o vfs.o -std=gnu99 -ffreestanding  -w -I.
+
+
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o timer.o serial.o rtc.o pcspeaker.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o  string.o stdio.o  ports.o vga.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o timer.o serial.o rtc.o pcspeaker.o  initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

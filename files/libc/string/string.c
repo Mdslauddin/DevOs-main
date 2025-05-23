@@ -60,6 +60,21 @@ int memcmp(uint8 *s1, uint8 *s2, uint32 n) {
 
 
 
+uint32 memlen(char *s)
+{
+
+	// just strlen() with a different name lol 
+	uint32 i = 0;
+	while (s[i++])
+	  ;
+	return i;
+	
+}
+
+
+
+
+
 int strlen(const char *s) {
     int len = 0;
     while (*s++)

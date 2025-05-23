@@ -1,12 +1,8 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
 
 #ifndef VFS_H
 #define VFS_H
 
-#include "include/types/types.h"
+#include "../include/types.h"
 
 struct fs_node;
 

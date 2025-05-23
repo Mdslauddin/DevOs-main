@@ -1,14 +1,9 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #pragma once
 
 #ifndef FS_H
 #define FS_H
 
-#include "include/types/types.h"
+#include "../include/types.h"
 
 #define OK 0
 #define FILE_COUNT_MAX_EXCEEDED 1

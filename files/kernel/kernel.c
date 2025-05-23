@@ -1,15 +1,17 @@
 #include "kernel.h"
+#include "multiboot.h"
+
+
 
 /** The main function that `boot.s` jumps to. */
-void kmain()
+void kmain(struct multiboot *mboot_ptr)
 
 {	
-	
-    
- 
+
+	uint32  initrd_location = *((uint32 *)mboot_ptr->mods_addr);
+
 	init_vga(WHITE,BLACK); // vga_graphics_init()
 	
-
 	gdt_init();
 	printf("GDT Initialized\n");
 
@@ -27,8 +29,14 @@ void kmain()
 	printf("Beep Sound of PcSpeaker\n");
 	
   
-
-	
+	fs_root = initialise_initrd(initrd_location);
+	if (!fs_root){
+		//panic("RAMDISK error");
+		printf("RAMDISK error");
+	}
+	else {
+		printf("Loaded Initial RAMDISK:\n");
+	}
  }
 
 

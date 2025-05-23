@@ -1,12 +1,7 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #ifndef MULTIBOOT_H
 #define MULTIBOOT_H
 
-#include "include/types/types.h"
+#include "../include/types.h"
 
 #define MULTIBOOT_FLAG_MEM     0x001
 #define MULTIBOOT_FLAG_DEVICE  0x002

@@ -23,6 +23,7 @@
 #include "../drivers/rtc/rtc.h"
 #include "../drivers/sound/pcspeaker.h"
 
-
+#include "../fs/initrd/initrd.h"
+#include "../fs/vfs.h"
 
 #endif /* KERNEL_H */
