@@ -9,13 +9,15 @@ void kmain()
  
 	init_vga(WHITE,BLACK); // vga_graphics_init()
 	
-	printf("Welcome to MYOS");
-	
-	keyboard_init();
 
-	// interrupt
 	gdt_init();
+	printf("GDT Initialized\n");
+
 	idt_init();
+	printf("IDT Initialized\n");
+	
+	serial_init();
+	printf("Serial Driver Initialized\n");
 
 	
 	

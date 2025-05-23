@@ -3,7 +3,8 @@
 #define PIT_FREQUENCY 11931820
 #define PIT_USEC 1000
 
-#include "types.h"
+#include "../../include/types.h"
+#include "../../include/ports.h"
 
 extern uint32 timer_read_counter(void);
 

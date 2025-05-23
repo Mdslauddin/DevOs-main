@@ -14,10 +14,12 @@
 #include "bitmap.h" 
 #include "ports.h"
 #include "stdio.h" // printf
-#include "kbd.h"
+
 #include "8259_pic.h"
 #include "gdt.h"
 #include "idt.h"
+
+#include "drivers/serial/serial.h"
 
 
 

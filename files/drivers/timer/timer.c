@@ -3,7 +3,7 @@
 
 #define WAIT_FOR(check) \
        while (!(check)) \
-	{					\
+	{		\
 	};
 
 uint32 timer_read_counter(void){
