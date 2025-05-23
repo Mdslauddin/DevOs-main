@@ -17,7 +17,7 @@ typedef union pci_dev
         uint32 reserved     : 7;
         uint32 enable       : 1;
 
-    }
+    };
     
 }pci_dev_t;
 

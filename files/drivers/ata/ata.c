@@ -1,8 +1,3 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #include "ata.h"
 
 #define STATUS_BSY 0x80
@@ -50,16 +45,16 @@ void write_sectors_ATA_PIO(uint32 LBA, uint8 sector_count, uint32* bytes)
 		ATA_wait_DRQ();
 		for(int i=0;i<256;i++)
 		{
-			outportl(0x1F0, bytes[i]);
+			outl(0x1F0, bytes[i]);
 		}
 	}
 }
 
-static void ATA_wait_BSY()   //Wait for bsy to be 0
+void ATA_wait_BSY()   //Wait for bsy to be 0
 {
 	while(inb(0x1F7)&STATUS_BSY);
 }
-static void ATA_wait_DRQ()  //Wait fot drq to be 1
+void ATA_wait_DRQ()  //Wait fot drq to be 1
 {
 	while(!(inb(0x1F7)&STATUS_RDY));
 }

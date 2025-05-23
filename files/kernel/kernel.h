@@ -22,8 +22,13 @@
 #include "../drivers/serial/serial.h"
 #include "../drivers/rtc/rtc.h"
 #include "../drivers/sound/pcspeaker.h"
+#include "../drivers/ata/ata.h"
+#include "../drivers/pci/pci.h"
+#include "../drivers/pic/pic.h"
 
 #include "../fs/initrd/initrd.h"
 #include "../fs/vfs.h"
+#include "../fs/fs.h"
+#include "../fs/tar.h"
 
 #endif /* KERNEL_H */
