@@ -7,13 +7,13 @@
 #define FALSE 0 
 
 
-/*
-typedef enum {
-	FALSE,
-	TRUE
-} BOOL;
 
-*/
+typedef enum {
+	false = 0,
+	true = 1
+} bool;
+
+typedef char* string;
 
 
 /*(1) <Character> Data types (char) */

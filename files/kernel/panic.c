@@ -1,10 +1,4 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #include "panic.h"
-#include "apps/apps.h"
 
 char *panic_title = "KERNEL PANIC";
 char *panic_body = "SYSTEM HALTING!";
@@ -25,10 +19,10 @@ int panic_xander(char *text)
 	sw_color(panic_color_fg);
 	centerText(panic_title);
 	// TOP
-	move_cursor(0, 10);
+	vga_set_cursor_pos(0, 10);
 	sw_color(panic_color_bg); // 0xbg,fg
 	centerText(panic_body);
-	move_cursor(0, 11);
+	vga_set_cursor_pos(0, 11);
 	centerText(text);
 }
 

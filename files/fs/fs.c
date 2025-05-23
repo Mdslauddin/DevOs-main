@@ -1,5 +1,5 @@
 #include "fs.h"
-#include "include/utils.h"
+#include "../libc/string/string.h"
 
 
 #define FS_SECTOR_DATA_SIZE FS_SECTOR_SIZE - sizeof(struct Sector*)
