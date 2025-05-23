@@ -106,7 +106,7 @@ void init_keyboard()
 	print_new_line();	
 	}else{
 	ch = get_ascii_char(keycode);
-	printf(ch);
+	print_char(ch);
 	}	
 	sleep(0x02FFFFFF);
 	}while(ch > 0 );

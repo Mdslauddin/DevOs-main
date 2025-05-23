@@ -12,6 +12,9 @@ void kmain()
 	printf("Welcome to MYOS");
 	
 	init_keyboard();
+
+	// initialize gdt 
+	gdt_init();
 	
 	
 	  

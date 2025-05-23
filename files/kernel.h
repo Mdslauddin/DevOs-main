@@ -15,6 +15,7 @@
 #include "ports.h"
 #include "stdio.h" // printf
 #include "keyboard.h"
+#include "gdt.h"
 
 
 

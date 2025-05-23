@@ -7,6 +7,15 @@
 #define FALSE 0 
 
 
+/*
+typedef enum {
+	FALSE,
+	TRUE
+} BOOL;
+
+*/
+
+
 /*(1) <Character> Data types (char) */
 // char -> 1bytes = 8bits
 typedef char  sint8; // %c,  (sint8_t, sint8, int8_t, int8)
@@ -21,6 +30,9 @@ typedef unsigned short  uint16; // %hu, (uint16_t, uint16)
 // int -> 4bytes
 typedef  int sint32; // %d, (sint32_t, sint32, int32_t, int32)
 typedef unsigned int uint32; // %u, (uint32_t, uint32, size_t)
+
+typedef uint32 size_t;
+typedef uint32 fd_t;
 
 //long long int-> 8bytes
 typedef long long sint64; // %lld, (sint64_t, sint64, int64_t, int64)
@@ -37,8 +49,8 @@ typedef sint16 sword; // signed word
 typedef uint32 dword; // int -> 4bytes
 typedef sint32 sdword; // sdigned dword
 
-typedef uint64 quadword; // long -> 8bytes
-typedef sint64 squadword; // signed quadword
+typedef uint64 qword; // long -> 8bytes
+typedef sint64 sqword; // signed quadword
 
 
 #define low_16(address) (uint16)((address) & 0xFFFF)
