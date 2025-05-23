@@ -7,6 +7,7 @@
 
 #include "types.h"
 
+/* for more, see https://wiki.osdev.org/8259_PIC */
 #define PIC1    0x20 // IO base address for master pic
 #define PIC2    0xA0 // IO base address for slave pic
 
@@ -19,7 +20,7 @@
 #define PIC_EOI     0x20 // end of interrupt
 
 #define ICW1    0x11 // interrupt control command word PIC for initialization 
-#define ICW4    0x01 // 8086/88 (MCS-80/85) mode 
+#define ICW4_8086   0x01 // 8086/88 (MCS-80/85) mode 
 
 /**
  * initialize 8259 PIC with default IRQ'S defined in isr.h

@@ -1,6 +1,9 @@
 #assemble boot.s file
 as --32 boot.s -o boot.o
 nasm -f elf32 load_gdt.asm -o load_gdt.o
+nasm -f elf32 load_idt.asm -o load_idt.o
+nasm -f elf32 exception.asm -o exception.o
+nasm -f elf32 irq.asm -o irq.o
 
 
 # compile kernel.c file
@@ -24,20 +27,24 @@ gcc -m32 -c stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 #compile keyboard.c file
 gcc -m32 -c keyboard.c -o kbd.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+#compile 8259_pic.c file
+gcc -m32 -c 8259_pic.c -o 8259_pic.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+
 
 #compile gdt.c file
 gcc -m32 -c gdt.c -o gdt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 #compile idt.c file
-#gcc -m32 -c idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+gcc -m32 -c idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-#compile irq.c file
-#gcc -m32 -c irq.c -o irq.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+#compile isr.c file
+gcc -m32 -c isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o kbd.o  gdt.o load_gdt.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o kbd.o 8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

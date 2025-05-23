@@ -19,7 +19,7 @@ void pic8259_init()
 
     // save mask register 
      a1 = inb(PIC1_DATA);
-     a2 = inb(PIC2)
+     a2 = inb(PIC2);
 
 
     // send command too pic to initialize both master & slave 
