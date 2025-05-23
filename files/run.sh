@@ -43,10 +43,12 @@ gcc -m32 -c isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 # DRIVERS COMPILER 
 gcc -m32 -c drivers/timer/timer.c  -o timer.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c drivers/serial/serial.c  -o serial.o -std=gnu99 -ffreestanding  -w -I.
+gcc -m32 -c drivers/rtc/rtc.c  -o rtc.o -std=gnu99 -ffreestanding  -w -I.
+gcc -m32 -c drivers/sound/pcspeaker.c  -o pcspeaker.o -std=gnu99 -ffreestanding  -w -I.
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o timer.o serial.o  -o MyOS.bin -nostdlib
+ld -m elf_i386 -T linker.ld   boot.o  kernel.o  string.o ports.o vga.o  bitmap.o  stdio.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o timer.o serial.o rtc.o pcspeaker.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

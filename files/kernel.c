@@ -19,9 +19,12 @@ void kmain()
 	serial_init();
 	printf("Serial Driver Initialized\n");
 
+	rtc_date();
+	rtc_time();
+	printf("Real timer clock\n" );
 	
-	
-	  
+	 beep();
+	printf("Beep Sound of PcSpeaker\n");
 	
   
 

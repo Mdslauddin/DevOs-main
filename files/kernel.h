@@ -20,6 +20,8 @@
 #include "idt.h"
 
 #include "drivers/serial/serial.h"
+#include "drivers/rtc/rtc.h"
+#include "drivers/sound/pcspeaker.h"
 
 
 
