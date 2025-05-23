@@ -1,5 +1,5 @@
 #include "bitmap.h" //
-#include "vga.h"
+#include "../drivers/vga/vga.h"
 
 // 0 = no-pixel, 1 = pixel
 

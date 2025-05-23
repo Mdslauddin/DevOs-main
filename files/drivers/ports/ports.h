@@ -1,7 +1,7 @@
 #ifndef PORTS_H
 #define PORTS_H
 
-#include "types.h" // uint8, uint16, uint32
+#include "../../include/types.h" // uint8, uint16, uint32
 
 /*
  * Common port I/O Operations:

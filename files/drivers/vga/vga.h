@@ -1,7 +1,7 @@
 #ifndef VGA_H
 #define VGA_H
 
-#include "types.h" // uint8, uint32, uint64
+#include "../../include/types.h" // uint8, uint32, uint64
 
 #define VGA_ADDRESS  0xA0000 // 0xB8000
 #define BUFSIZE 2200

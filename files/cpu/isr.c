@@ -1,7 +1,7 @@
 #include "isr.h"
 #include "idt.h"
 #include "8259_pic.h"
-#include "stdio.h"
+#include "../libc/stdio/stdio.h"
 
 // For both exceptions and irq interrupt
 ISR g_interrupt_handlers[NO_INTERRUPT_HANDLERS];

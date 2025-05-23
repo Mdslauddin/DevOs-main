@@ -1,6 +1,6 @@
 #include "rtc.h"
 #include "../../include/ports.h"
-#include "../../vga.h"
+#include "../vga/vga.h"
 
 unsigned char readByte(unsigned char offset){
     outb(0x70, offset);
