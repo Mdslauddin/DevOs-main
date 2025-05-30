@@ -13,34 +13,62 @@ void kmain(struct multiboot *mboot_ptr)
 	init_vga(WHITE,BLACK); // vga_graphics_init()
 	
 	gdt_init();
-	printf("GDT Initialized\n");
+	printf("\n 1. GDT Initialized\n");
 
 	idt_init();
-	printf("IDT Initialized\n");
+	printf("\n 2. IDT Initialized\n");
 	
 	serial_init();
-	printf("Serial Driver Initialized\n");
+	printf("\n 3. Serial Driver Initialized\n");
 
 	pci_init();
-	printf("PCI Driver Initialized\n");
+	printf("\n 4. PCI Driver Initialized\n");
 
 	rtc_date();
 	rtc_time();
-	printf("Real timer clock\n" );
+	printf("\n 5. Real timer clock\n" );
 	
 	 beep();
-	printf("Beep Sound of PcSpeaker\n");
+	printf("\n 6. Beep Sound of PcSpeaker\n");
 	
   
+
+
 	fs_root = initialise_initrd(initrd_location);
+	
 	if (!fs_root){
 		//panic("RAMDISK error");
 		printf("RAMDISK error");
 	}
+
 	else {
 		printf("Loaded Initial RAMDISK:\n");
 	}
+
+
+	int tarfound = parse(initrd_location);
+	printf("\n  File Found in RAMDISK: ");
+	print_int(tarfound);
+	printf("\n");	
+	fsinit();
+	printf("Initialized the Filesystem\n");
+
+
+	// mouse_init();
+	printf("Initialized Mouse Driver\n");
+
+	// clearScreen();
+	printf("\n Welcome to MYOS!\n Please enter a command\n");
+	printf("Etner 'help' for commands\n\n\n");
+
+	// shell
+	// lsh_loop()
+
  }
+
+	
+	
+
 
 
 
