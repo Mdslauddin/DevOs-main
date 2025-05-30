@@ -2,7 +2,7 @@
 #define PCI_H
 
 #include "../../include/types.h"
-#include "../../include/ports.h"
+#include "../ports/ports.h"
 
 typedef union pci_dev
 {

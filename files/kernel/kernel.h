@@ -10,9 +10,9 @@
 
 
 
-#include "../drivers/vga/vga.h" // init_vga(WHITE, BLACK);
+
 #include "../gui/bitmap.h" 
-#include "../drivers/ports/ports.h"
+
 #include "../libc/stdio/stdio.h" // printf
 
 #include "../cpu/8259_pic.h"
@@ -25,6 +25,11 @@
 #include "../drivers/ata/ata.h"
 #include "../drivers/pci/pci.h"
 #include "../drivers/pic/pic.h"
+#include "../drivers/ports/ports.h"
+#include "../drivers/vga/vga.h" // init_vga(WHITE, BLACK);
+
+
+
 
 #include "../fs/initrd/initrd.h"
 #include "../fs/vfs.h"

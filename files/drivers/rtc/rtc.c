@@ -1,5 +1,5 @@
 #include "rtc.h"
-#include "../../include/ports.h"
+#include "../ports/ports.h"
 #include "../vga/vga.h"
 
 unsigned char readByte(unsigned char offset){

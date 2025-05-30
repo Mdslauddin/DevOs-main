@@ -4,7 +4,7 @@
 #define PIT_USEC 1000
 
 #include "../../include/types.h"
-#include "../../include/ports.h"
+#include "../ports/ports.h"
 
 extern uint32 timer_read_counter(void);
 

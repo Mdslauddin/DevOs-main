@@ -1,6 +1,6 @@
 #include "vga.h"
 #include "../../libc/string/string.h" // digit_count
-#include "../../include/ports.h" // outportb
+#include "../ports/ports.h" // outportb
 
 static uint8 cursor_pos_x = 0, cursor_pos_y = 0;
 

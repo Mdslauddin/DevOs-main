@@ -1,4 +1,4 @@
-#include "../../include/ports.h"
+#include "../ports/ports.h"
 #include "serial.h"
 
 int serial_received(){

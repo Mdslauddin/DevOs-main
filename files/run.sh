@@ -9,9 +9,13 @@ nasm -f elf32 cpu/irq.asm -o irq.o
 # compile kernel.c file
 gcc -m32 -c kernel/kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
+# compile panic.c file
+gcc -m32 -c kernel/panic.c -o panic.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 # libc Compile
 gcc -m32 -c libc/string/string.c -o string.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c libc/stdio/stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+gcc -m32 -c libc/utils.c -o utils.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 # compile ports.c file
@@ -54,7 +58,7 @@ gcc -m32 -c fs/vfs.c  -o vfs.o -std=gnu99 -ffreestanding  -w -I.
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o  string.o stdio.o  ports.o vga.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o timer.o serial.o pci.o pic.o rtc.o pcspeaker.o  initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o panic.o  string.o stdio.o utils.o ports.o vga.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o timer.o serial.o pci.o pic.o rtc.o pcspeaker.o  initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
