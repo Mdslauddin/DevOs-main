@@ -15,9 +15,12 @@ void *malloc(unsigned int size)
 
 	unsigned int i = 0;
 	while(true){
-		i += 2;
+	
+	// search
+	while(memory_index[i] != MEMORY_EMPTY)
+	{
+	 i += 2;
 	}
-
 	unsigned char *last_page_end = memory_index[i -1];
 	unsigned int next_page_start_id = i;
 	while(memory_index[next_page_start_id] == MEMORY_EMPTY){
@@ -39,4 +42,4 @@ void *malloc(unsigned int size)
 		return (void*) memory_index[i];
 		}
 }
-
+}

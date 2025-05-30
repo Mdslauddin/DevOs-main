@@ -21,6 +21,9 @@ void kmain(struct multiboot *mboot_ptr)
 	serial_init();
 	printf("Serial Driver Initialized\n");
 
+	pci_init();
+	printf("PCI Driver Initialized\n");
+
 	rtc_date();
 	rtc_time();
 	printf("Real timer clock\n" );
