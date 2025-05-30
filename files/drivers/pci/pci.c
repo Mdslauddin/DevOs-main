@@ -29,8 +29,8 @@ uint32 pci_read(pci_dev_t dev, uint32 field){
 void pci_write(pci_dev_t dev, uint32 field, uint32 value) {
 	dev.field_num = (field & 0xFC) >> 2;
 	dev.enable = 1;
-	outportl(PCI_CONFIG_ADDRESS, dev.bits);
-	outportl(PCI_CONFIG_DATA, value);
+	outl(PCI_CONFIG_ADDRESS, dev.bits);
+	outl(PCI_CONFIG_DATA, value);
 }
 
 uint32 get_device_type(pci_dev_t dev) {

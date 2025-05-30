@@ -34,7 +34,7 @@ void *malloc(unsigned int size)
 		}
 		
 		if (size + last_page_end + 1 >= KERNEL_MEMORY_OFFSET_END){
-			Panic();
+			Panic("");
 		}
 		// allocate
 		memory_index[i] = last_page_end + 1;
