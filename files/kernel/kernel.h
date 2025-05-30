@@ -19,14 +19,20 @@
 #include "../cpu/gdt.h"
 #include "../cpu/idt.h"
 
-#include "../drivers/serial/serial.h"
-#include "../drivers/rtc/rtc.h"
-#include "../drivers/sound/pcspeaker.h"
+// #include "../drivers/acpi/acpi.h"
 #include "../drivers/ata/ata.h"
+// #include "../drivers/keyboard/kbd.h"
+// #include "../drivers/mouse/mouse.h"
 #include "../drivers/pci/pci.h"
 #include "../drivers/pic/pic.h"
 #include "../drivers/ports/ports.h"
+#include "../drivers/rtc/rtc.h"
+#include "../drivers/serial/serial.h"
+#include "../drivers/sound/pcspeaker.h"
+#include "../drivers/timer/timer.h"
 #include "../drivers/vga/vga.h" // init_vga(WHITE, BLACK);
+
+
 
 
 
