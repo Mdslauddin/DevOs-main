@@ -1,8 +1,0 @@
-bitwise_and
-bitwise_not
-bitwise_or
-bitwise_xor
-logical_and 
-logical_not
-logical_or
-logical_xor
