@@ -10,7 +10,7 @@
 
 
 
-
+/* GUI */ 
 #include "../gui/bitmap.h" 
 
 /* libc */
@@ -18,6 +18,7 @@
 #include "../libc/string/string.h"
 
 
+/* cpu */ 
 #include "../cpu/8259_pic.h"
 #include "../cpu/gdt.h"
 #include "../cpu/idt.h"

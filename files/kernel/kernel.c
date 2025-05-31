@@ -9,7 +9,7 @@ void kmain(struct multiboot *mboot_ptr)
 
 	uint32  initrd_location = *((uint32 *)mboot_ptr->mods_addr);
 
-	init_vga(WHITE,BLACK); // vga_graphics_init()
+	 init_vga(WHITE,BLACK)  // vga_graphics_init();
 	
 	gdt_init();
 	printf("\n 1. GDT Initialized\n");

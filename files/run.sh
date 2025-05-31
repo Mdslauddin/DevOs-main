@@ -6,34 +6,35 @@ nasm -f elf32 cpu/exception.asm -o exception.o
 nasm -f elf32 cpu/irq.asm -o irq.o
 
 
-# compile kernel.c file
+
+
+# kernel compile
 gcc -m32 -c kernel/kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c kernel/shell/shell.c -o shell.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
-# compile panic.c file
 gcc -m32 -c kernel/panic.c -o panic.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+
 
 # libc Compile
 gcc -m32 -c libc/string/string.c -o string.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c libc/stdio/stdio.c -o stdio.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c libc/utils.c -o utils.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-#compile bitmap.c file
+
+
+#gui compile 
 gcc -m32 -c gui/bitmap.c -o bitmap.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
-#compile 8259_pic.c file
+
+
+#cpu compile 
 gcc -m32 -c cpu/8259_pic.c -o 8259_pic.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
-
-#compile gdt.c file
 gcc -m32 -c cpu/gdt.c -o gdt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
-#compile idt.c file
 gcc -m32 -c cpu/idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
-
-#compile isr.c file
 gcc -m32 -c cpu/isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
+
 
 
 # Drivers Compile

@@ -427,3 +427,4 @@ void draw_string(uint16 x, uint16 y, uint8 color, char *str) {
         index++;
     }
 }
+
