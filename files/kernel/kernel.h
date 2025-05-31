@@ -22,7 +22,7 @@
 // #include "../drivers/acpi/acpi.h"
 #include "../drivers/ata/ata.h"
 // #include "../drivers/keyboard/kbd.h"
-// #include "../drivers/mouse/mouse.h"
+#include "../drivers/mouse/mouse.h"
 #include "../drivers/pci/pci.h"
 #include "../drivers/pic/pic.h"
 #include "../drivers/ports/ports.h"

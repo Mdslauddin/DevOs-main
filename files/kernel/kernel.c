@@ -54,7 +54,7 @@ void kmain(struct multiboot *mboot_ptr)
 	printf("Initialized the Filesystem\n");
 
 
-	// mouse_init();
+	mouse_init();
 	printf("Initialized Mouse Driver\n");
 
 	// clearScreen();

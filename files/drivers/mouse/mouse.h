@@ -1,14 +1,9 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #ifndef MOUSE_h
 #define MOUSE_h
 
-#include "include/types/types.h"
-#include "drivers/ports/ports.h"
-#include "drivers/screen/screen.h"
+#include "../../include/types.h"
+#include "../ports/ports.h"
+
 
 typedef struct register_t {
 	/// FS and GS have no hardware-assigned uses.

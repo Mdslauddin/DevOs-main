@@ -1,18 +1,13 @@
-/*
-Copyright 2021 Harvey Xing 
-Licensed under MIT ( https://github.com/xing1357/SimpleOS/blob/main/LICENSE )
-*/
-
 #include "mouse.h"
-#include "kernel/pic/pic.h"
+#include "../pic/pic.h"
 
 static uint8 mouse_cycle = 0;
 
-static int8 mouse_bytes[3];
+static sint8 mouse_bytes[3];
 
-static int32 mouse_x = (800 / 2);
+static sint32 mouse_x = (800 / 2);
 
-static int32 mouse_y = (600 / 2);
+static sint32 mouse_y = (600 / 2);
 
 void mouse_init()
 {

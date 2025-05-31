@@ -38,6 +38,7 @@ gcc -m32 -c cpu/isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 # Drivers Compile
 # gcc -m32 -c drivers/acpi/acpi.c  -o acpi.o -std=gnu99 -ffreestanding  -w -I.
 gcc -m32 -c drivers/ata/ata.c  -o ata.o -std=gnu99 -ffreestanding  -w -I. 
+gcc -m32 -c drivers/mouse/mouse.c  -o mouse.o -std=gnu99 -ffreestanding  -w -I.
 gcc -m32 -c drivers/pci/pci.c  -o pci.o -std=gnu99 -ffreestanding  -w -I.
 gcc -m32 -c drivers/pic/pic.c  -o pic.o -std=gnu99 -ffreestanding  -w -I.
 gcc -m32 -c drivers/ports/ports.c -o ports.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -56,7 +57,7 @@ gcc -m32 -c fs/vfs.c  -o vfs.o -std=gnu99 -ffreestanding  -w -I.
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o panic.o  string.o stdio.o utils.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o pci.o pic.o ports.o rtc.o  serial.o  pcspeaker.o timer.o vga.o initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o panic.o  string.o stdio.o utils.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o mouse.o pci.o pic.o ports.o rtc.o  serial.o  pcspeaker.o timer.o vga.o initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin
