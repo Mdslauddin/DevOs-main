@@ -1,0 +1,2 @@
+- https://www.netlib.org/master_counts2.html#fdlibm
+- https://en.wikibooks.org/wiki/C_Programming/math.h

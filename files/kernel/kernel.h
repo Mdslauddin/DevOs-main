@@ -13,12 +13,22 @@
 
 #include "../gui/bitmap.h" 
 
+/* libc */
 #include "../libc/stdio/stdio.h" // printf
+#include "../libc/string/string.h"
+
 
 #include "../cpu/8259_pic.h"
 #include "../cpu/gdt.h"
 #include "../cpu/idt.h"
 
+
+#include "shell/shell.h"
+
+
+
+
+/* Drivers */
 // #include "../drivers/acpi/acpi.h"
 #include "../drivers/ata/ata.h"
 // #include "../drivers/keyboard/kbd.h"
@@ -36,7 +46,7 @@
 
 
 
-
+/* Filesystem */
 #include "../fs/initrd/initrd.h"
 #include "../fs/vfs.h"
 #include "../fs/fs.h"

@@ -8,6 +8,7 @@ nasm -f elf32 cpu/irq.asm -o irq.o
 
 # compile kernel.c file
 gcc -m32 -c kernel/kernel.c -o kernel.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+gcc -m32 -c kernel/shell/shell.c -o shell.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 # compile panic.c file
 gcc -m32 -c kernel/panic.c -o panic.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
@@ -57,7 +58,7 @@ gcc -m32 -c fs/vfs.c  -o vfs.o -std=gnu99 -ffreestanding  -w -I.
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o panic.o  string.o stdio.o utils.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o mouse.o pci.o pic.o ports.o rtc.o  serial.o  pcspeaker.o timer.o vga.o initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o shell.o panic.o  string.o stdio.o utils.o  bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o mouse.o pci.o pic.o ports.o rtc.o  serial.o  pcspeaker.o timer.o vga.o initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

@@ -4,4 +4,7 @@
 #include "../kernel.h"
 
 void init_shell();
+void help();
+void shell();
+
 #endif

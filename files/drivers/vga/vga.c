@@ -243,6 +243,19 @@ void vga_disable_cursor(){
 	outb(0x3D5, 32);
 }
 
+
+void clear_screen()
+
+{
+	clear_vga_buffer(&vga_buffer, g_fore_color, g_back_color);
+	cursor_pos_x = 0;
+	next_line_index = 1;
+	
+}
+
+
+
+
 // ------------------------------------------------------------------------
 
 // a global vga buffer
@@ -350,18 +363,6 @@ void vga_graphics_init() {
 
     vga_graphics_clear_color(WHITE);
 }
-
-
-void clear_screen()
-
-{
-
-	for(uint32 index = 0; index < VGA_MAX; index++)
-		g_vga_buffer[index] = 0;
-	
-}
-
-
 
 
 

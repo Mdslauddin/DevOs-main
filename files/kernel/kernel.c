@@ -2,7 +2,6 @@
 #include "multiboot.h"
 
 
-
 /** The main function that `boot.s` jumps to. */
 void kmain(struct multiboot *mboot_ptr)
 
@@ -62,7 +61,7 @@ void kmain(struct multiboot *mboot_ptr)
 	printf("Etner 'help' for commands\n\n\n");
 
 	// shell
-	// lsh_loop()
+	shell();
 
  }
 
