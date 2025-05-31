@@ -112,4 +112,6 @@ void vga_graphics_putpixel(uint16 x, uint16 y, uint8 color);
 void vga_graphics_draw_line(uint16 x1, uint16 y1, uint16 x2, uint16 y2, uint8 color);
 void vga_graphics_init();
 
+void clear_screen();
+
 #endif

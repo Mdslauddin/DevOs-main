@@ -352,6 +352,19 @@ void vga_graphics_init() {
 }
 
 
+void clear_screen()
+
+{
+
+	for(uint32 index = 0; index < VGA_MAX; index++)
+		g_vga_buffer[index] = 0;
+	
+}
+
+
+
+
+
 void vga_graphics_putpixel(uint16 x, uint16 y, uint8 color)
 {
 	uint32 index = 0;

@@ -57,7 +57,7 @@ void kmain(struct multiboot *mboot_ptr)
 	mouse_init();
 	printf("Initialized Mouse Driver\n");
 
-	// clearScreen();
+	clear_screen();
 	printf("\n Welcome to MYOS!\n Please enter a command\n");
 	printf("Etner 'help' for commands\n\n\n");
 
