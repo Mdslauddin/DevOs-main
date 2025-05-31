@@ -13,7 +13,8 @@ void kfree(void *ptr)
 uint8 *memory_index[MEMORY_INDEX_BASE_SIZE];
 
 void *malloc(uint32 size)
-{
+{ 
+
   uint32 i = 0;
   while (true)
   {
@@ -45,6 +46,7 @@ void *malloc(uint32 size)
       return (void *)memory_index[i];
     }
   }
+
 }
 
 

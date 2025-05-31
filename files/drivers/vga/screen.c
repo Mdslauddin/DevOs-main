@@ -1,6 +1,6 @@
 #include "screen.h"
 #include "../../libc/string/string.h" // digit_count
-#include "../ports/ports.h" // outportb
+#include "../ports/ports.h" // outb
 
 static uint8 cursor_pos_x = 0, cursor_pos_y = 0;
 
@@ -13,7 +13,8 @@ uint8 g_fore_color = WHITE, g_back_color = BLUE;
 //digit ascii code for printing integers
 int digit_ascii_codes[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
 
-uint16 vga_entry(uint8 ch, uint8 fore_color, uint8 back_color) 
+
+uint16 vga_entry(unsigned char ch, uint8 fore_color, uint8 back_color) 
 {
   uint16 ax = 0;
   uint8 ah = 0, al = 0;
@@ -28,6 +29,7 @@ uint16 vga_entry(uint8 ch, uint8 fore_color, uint8 back_color)
 
   return ax;
 }
+
 
 //clear video buffer array
 void clear_vga_buffer(uint16 **buffer, uint8 fore_color, uint8 back_color)
@@ -44,18 +46,18 @@ void clear_vga_buffer(uint16 **buffer, uint8 fore_color, uint8 back_color)
 	vga_set_cursor_pos( cursor_pos_x, cursor_pos_y);
 }
 
+
 //initialize vga buffer
 void init_vga(uint8 fore_color, uint8 back_color)
 {
-  vga_buffer = (uint16*)VGA_ADDRESS;
+  vga_buffer = (uint16*)VGA_TEXT_ADDRESS;
   clear_vga_buffer(&vga_buffer, fore_color, back_color);
   g_fore_color = fore_color;
   g_back_color = back_color;
 }
 
-/*
-increase vga_index by width of row(80)
-*/
+
+/* increase vga_index by width of row(80) */
 void print_new_line()
 {
   if(next_line_index >= 55){
@@ -66,7 +68,7 @@ void print_new_line()
   next_line_index++;
 }
 
-//assign ascii character to video buffer
+/* assign ascii character to video buffer */
 void print_char(char ch)
 {
 
@@ -88,8 +90,7 @@ void print_char(char ch)
 
 
 
-
-//print string by calling print_char
+/* print string by calling print_char */
 void print_string(char *str)
 {
   uint32 index = 0;
@@ -99,15 +100,15 @@ void print_string(char *str)
   }
 }
 
-//print int by converting it into string
-//& then printing string
+
+
+/* print int by converting it into string & then printing string */
 void print_int(int num)
 {
   char str_num[digit_count(num)+1];
   my_itoa(num, str_num);
   print_string(str_num);
 }
-
 
 
 void print_binary(uint32 num)
@@ -137,67 +138,10 @@ void print_binary(uint32 num)
 }
 
 
-
-
-
-int my_strlen(char s[]) {
-    int i = 0;
-    while (s[i] != '\0') ++i;
-    return i;
-}
-
-void reverse(char s[]) {
-    int c, i, j;
-    for (i = 0, j = my_strlen(s)-1; i < j; i++, j--) {
-        c = s[i];
-        s[i] = s[j];
-        s[j] = c;
-    }
-}
-
-void int_to_ascii(int n, char str[]) {
-    int i, sign;
-    if ((sign = n) < 0) n = -n;
-    i = 0;
-    do {
-        str[i++] = n % 10 + '0';
-    } while ((n /= 10) > 0);
-
-    if (sign < 0) str[i++] = '-';
-    str[i] = '\0';
-
-    reverse(str);
-}
-
-
-
-
-void append(char s[], char n) {
-    int len = my_strlen(s);
-    s[len] = n;
-    s[len+1] = '\0';
-}
-
-
-
-void backspace(char s[]) {
-    int len = my_strlen(s);
-    s[len-1] = '\0';
-}
-
-
-/* Returns <0 if s1<s2, 0 if s1==s2, >0 if s1>s2 */
-
-int my_strcmp(char s1[], char s2[]) {
-    int i;
-    for (i = 0; s1[i] == s2[i]; i++) {
-        if (s1[i] == '\0') return 0;
-    }
-    return s1[i] - s2[i];
-}
-
-
-
+/**
+  * set cursor position to given (x, y)
+  * by writing to CRT controller registers
+  */
 
 void vga_set_cursor_pos(uint8 x, uint8 y){
 
@@ -212,15 +156,14 @@ void vga_set_cursor_pos(uint8 x, uint8 y){
 }
 
 /**
-	* disable blinking top-Left cursor
-	* by writing to CRT controller registers
-	*/
+  * disable blinking top-Left cursor
+  * by writing to CRT controller registers
+  */
 
 void vga_disable_cursor(){
 
 	outb(0x3D4, 10);
 	outb(0x3D5, 32);
 }
-
 
 
