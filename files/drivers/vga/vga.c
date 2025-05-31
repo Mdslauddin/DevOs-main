@@ -342,15 +342,6 @@ void set_crt_controller_registers() {
 
 
 
-void vga_graphics_clear_color(uint8 color)
-
-{
-
-	for(uint32 index=0; index<VGA_MAX; index++)
-		g_vga_buffer[index] = color;
-
-}
-
 
 void vga_graphics_init() {
     set_miscellaneous_registers();
@@ -362,6 +353,45 @@ void vga_graphics_init() {
     g_vga_buffer = (uint8*)VGA_ADDRESS;
 
     vga_graphics_clear_color(WHITE);
+}
+
+
+void vga_graphics_exit(){
+  uint8 i;
+  // clear miscellaneous registers
+  outb(VGA_MISC_WRITE, 0x00);
+  // clear sequence registers
+  for(i = 0; i < 5; i++){
+    outb(VGA_GC_INDEX, i);
+    outb(VGA_GC_DATA, 0x00);
+  }
+  // clear crt controller registers
+  for(i  = 0; i < 25; i++){
+    outb(VGA_CRTC_INDEX, i);
+    outb(VGA_CRTC_DATA, 0x00);
+  }
+  // clear graphics controller registers
+  for(i = 0; i < 9; i++){
+    outb(VGA_GC_INDEX, i);
+    outb(VGA_GC_DATA, 0x00);
+  }
+  // clear ac register
+  for(i = 0; i < 21; i++){
+    outb(VGA_AC_INDEX, i);
+    outb(VGA_AC_WRITE, 0x00);
+  }
+  outb(VGA_AC_INDEX, 0x00);
+}
+
+
+
+void vga_graphics_clear_color(uint8 color)
+
+{
+
+	for(uint32 index=0; index<VGA_MAX; index++)
+		g_vga_buffer[index] = color;
+
 }
 
 
@@ -400,6 +430,51 @@ void vga_graphics_draw_line(uint16 x1, uint16 y1, uint16 x2, uint16 y2, uint8 co
   }
 
 
+}
+
+
+void vga_graphics_draw_rect(uint16 x, uint16 y, uint16 width, uint16 height, uint8 color) {
+    vga_graphics_draw_line(x, y, x, y + height, color);
+    vga_graphics_draw_line(x, y, x + width, y, color);
+    vga_graphics_draw_line(x + width, y, x + width, y + height, color);
+    vga_graphics_draw_line(x, y + height, x + width, y + height, color);
+}
+
+void vga_graphics_fill_rect(uint16 x, uint16 y, uint16 width, uint16 height, uint8 color) {
+    vga_graphics_draw_line(x, y, x, y + height, color);
+    vga_graphics_draw_line(x, y, x + width, y, color);
+    vga_graphics_draw_line(x + width, y, x + width, y + height, color);
+    vga_graphics_draw_line(x, y + height, x + width, y + height, color);
+    for (int i = 0; i < height; i++) {
+        vga_graphics_draw_line(x, y + i, x + width, y + i, color);
+    }
+}
+
+void draw_bresenham_circle(int xc, int yc, int x, int y, uint8 color) {
+    vga_graphics_putpixel(xc + x, yc + y, color);
+    vga_graphics_putpixel(xc - x, yc + y, color);
+    vga_graphics_putpixel(xc + x, yc - y, color);
+    vga_graphics_putpixel(xc - x, yc - y, color);
+    vga_graphics_putpixel(xc + y, yc + x, color);
+    vga_graphics_putpixel(xc - y, yc + x, color);
+    vga_graphics_putpixel(xc + y, yc - x, color);
+    vga_graphics_putpixel(xc - y, yc - x, color);
+}
+
+void vga_graphics_draw_circle(uint16 x, uint16 y, uint16 radius, uint8 color) {
+    int x2 = 0, y2 = radius;
+    int d = 3 - 2 * radius;
+    draw_bresenham_circle(x, y, x2, y2, color);
+    while (y2 >= x2) {
+        x2++;
+        if (d > 0) {
+            y2--;
+            d = d + 4 * (x2 - y2) + 10;
+        } else {
+            d = d + 4 * x2 + 6;
+        }
+        draw_bresenham_circle(x, y, x2, y2, color);
+    }
 }
 
 

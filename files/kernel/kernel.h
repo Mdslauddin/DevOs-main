@@ -9,15 +9,17 @@
  */
 
 
+#include "../proc/process.h"
+
 
 /* GUI */ 
 #include "../gui/bitmap.h"
-//#include "../gui/vga/vga.h" 
+
 
 /* libc */
 #include "../libc/stdio/stdio.h" // printf
 #include "../libc/string/string.h"
-
+#include "../libc/heap/heap.h"
 
 /* cpu */ 
 #include "../cpu/8259_pic.h"

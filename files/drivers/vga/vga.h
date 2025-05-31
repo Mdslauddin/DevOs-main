@@ -107,11 +107,20 @@ void kprint_backspace();
 void vga_set_cursor_pos(uint8 x, uint8 y);
 void vga_disable_cursor();
 
+void clear_screen();
+
+
+
+void vga_graphics_init();
+void vga_graphics_exit();
 void vga_graphics_clear_color(uint8 color);
 void vga_graphics_putpixel(uint16 x, uint16 y, uint8 color);
 void vga_graphics_draw_line(uint16 x1, uint16 y1, uint16 x2, uint16 y2, uint8 color);
-void vga_graphics_init();
+void vga_graphics_draw_rect(uint16 x, uint16 y, uint16 width, uint16 height, uint8 color);
+void vga_graphics_fill_rect(uint16 x, uint16 y, uint16 width, uint16 height, uint8 color);
+void vga_graphics_draw_circle(uint16 x, uint16 y, uint16 radius, uint8 color);
 
-void clear_screen();
+
+
 
 #endif

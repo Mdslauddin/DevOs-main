@@ -9,10 +9,25 @@ void kmain(struct multiboot *mboot_ptr)
 
 	uint32  initrd_location = *((uint32 *)mboot_ptr->mods_addr);
 
-	vga_graphics_init(); 
+	vga_graphics_init();
+	vga_graphics_clear_color(GREY); 
 
-	draw_char(30, 50, BLACK, "O");
+	//draw_char(30, 50, BLACK, "O");
         draw_string(20, 30,BLACK, "GUI OS");
+	vga_graphics_draw_rect(10,10,10,10,GREEN);
+        vga_graphics_fill_rect(40, 40, 20, 20, BLACK);
+	vga_graphics_draw_circle(60, 60, 40, BLACK);
+
+
+
+
+
+
+
+
+
+
+
 
 	
 	gdt_init();

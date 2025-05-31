@@ -2,6 +2,9 @@
 #include "multiboot.h"
 
 
+
+
+
 /** The main function that `boot.s` jumps to. */
 void kmain(struct multiboot *mboot_ptr)
 
@@ -11,6 +14,9 @@ void kmain(struct multiboot *mboot_ptr)
 
 	 init_vga(WHITE,BLACK);  // vga_graphics_init();
 	
+	
+
+
 	gdt_init();
 	printf("\n 1. GDT Initialized\n");
 
@@ -60,13 +66,21 @@ void kmain(struct multiboot *mboot_ptr)
 	printf("\n Welcome to MYOS!\n Please enter a command\n");
 	printf("Etner 'help' for commands\n\n\n");
 
+
+
+	heap_init();
+	printf("\n heap initialized \n");
+
+	process_init();
+	printf("\n process initialized \n");
+
+	
+
+
 	// shell
-	shell();
+	//shell();
 
  }
-
-	
-	
 
 
 
