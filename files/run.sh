@@ -26,8 +26,7 @@ gcc -m32 -c libc/heap/heap.c -o heap.o -std=gnu99 -ffreestanding -O2 -Wall -Wext
 #gui compile 
 gcc -m32 -c gui/bitmap.c -o bitmap.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
-#process compile 
-gcc -m32 -c proc/process.c -o process.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+
 
 
 
@@ -37,6 +36,7 @@ gcc -m32 -c cpu/8259_pic.c -o 8259_pic.o -std=gnu99 -ffreestanding -O2 -Wall -We
 gcc -m32 -c cpu/gdt.c -o gdt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c cpu/idt.c -o idt.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 gcc -m32 -c cpu/isr.c -o isr.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+gcc -m32 -c cpu/cpuid/cpuid.c -o cpuid.o -std=gnu99 -ffreestanding -O2 -Wall -Wextra
 
 
 
@@ -63,7 +63,7 @@ gcc -m32 -c fs/vfs.c  -o vfs.o -std=gnu99 -ffreestanding  -w -I.
 
 
 #linking the kernel with kernel.o and boot.o files
-ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o shell.o panic.o  string.o stdio.o utils.o heap.o bitmap.o  process.o 8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o exception.o irq.o ata.o mouse.o pci.o pic.o ports.o rtc.o  serial.o  pcspeaker.o timer.o vga.o initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
+ld -m elf_i386 -T boot/linker.ld   boot.o  kernel.o shell.o panic.o  string.o stdio.o utils.o heap.o bitmap.o   8259_pic.o gdt.o load_gdt.o idt.o load_idt.o  isr.o cpuid.o exception.o irq.o ata.o mouse.o pci.o pic.o ports.o rtc.o  serial.o  pcspeaker.o timer.o vga.o initrd.o fs.o tar.o vfs.o -o MyOS.bin -nostdlib
 
 #check MyOS.bin file is x86 multiboot file or not
 grub-file --is-x86-multiboot MyOS.bin

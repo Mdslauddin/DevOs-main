@@ -29,11 +29,15 @@ void kmain(struct multiboot *mboot_ptr)
 	pci_init();
 	printf("\n 4. PCI Driver Initialized\n");
 
+
+
 	// rtc_date();
 	// rtc_time();
 	rtc_init();
 	printf("\n 5. Real timer clock\n" );
 	
+
+
 	 beep();
 	printf("\n 6. Beep Sound of PcSpeaker\n");
 	
@@ -63,23 +67,28 @@ void kmain(struct multiboot *mboot_ptr)
 	mouse_init();
 	printf("Initialized Mouse Driver\n");
 
-	// clear_screen();
-	printf("\n Welcome to MYOS!\n Please enter a command\n");
-	printf("Etner 'help' for commands\n\n\n");
-
+	//init_keyboard();
+	//printf("Initialized Keyboard Driver\n");
 
 
 	heap_init();
 	printf("\n heap initialized \n");
 
-	process_init();
-	printf("\n process initialized \n");
+	
+	
+	// cpuid_test();
+
+
+	clear_screen();
+	printf("\n Welcome to MYOS!\n Please enter a command\n");
+	printf("Etner 'help' for commands\n\n\n");
+
+
 
 	
-
-
+	
 	// shell
-	//shell();
+	shell();
 
  }
 

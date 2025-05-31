@@ -9,7 +9,6 @@
  */
 
 
-#include "../proc/process.h"
 
 
 /* GUI */ 
@@ -25,7 +24,7 @@
 #include "../cpu/8259_pic.h"
 #include "../cpu/gdt.h"
 #include "../cpu/idt.h"
-
+#include "../cpu/cpuid/cpuid.h"
 
 #include "shell/shell.h"
 

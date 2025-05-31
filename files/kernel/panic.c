@@ -1,15 +1,11 @@
 #include "panic.h"
 #include "kernel.h"
 
-char *panic_title = "KERNEL PANIC";
-char *panic_body = "SYSTEM HALTING!";
-int panic_color_bg = 0x4F;
-int panic_color_fg = 0xF4;
 
-void panic(char *str)
+void panic(char *message)
 {
-	asm volatile("cli");
-	printf(str);
+	
+	printf("\n Kernel Panic! System Halting\nReason : %s \n", message);
 	asm volatile("hlt");
 }
 
