@@ -11,7 +11,8 @@
 
 
 /* GUI */ 
-#include "../gui/bitmap.h" 
+#include "../gui/bitmap.h"
+//#include "../gui/vga/vga.h" 
 
 /* libc */
 #include "../libc/stdio/stdio.h" // printf
