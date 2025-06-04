@@ -2,59 +2,8 @@
 #include "../../libc/string/string.h" // digit_count
 #include "../ports/ports.h" // outportb
 
-static uint8 cursor_pos_x = 0, cursor_pos_y = 0;
-
-//index for video buffer array
-uint32 vga_index;
-//counter to store new lines
-static uint32 next_line_index = 1;
-//fore & back color values
-uint8 g_fore_color = WHITE, g_back_color = BLUE;
-//digit ascii code for printing integers
-int digit_ascii_codes[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
-
-uint16 vga_entry(unsigned char ch, uint8 fore_color, uint8 back_color) 
-{
-  uint16 ax = 0;
-  uint8 ah = 0, al = 0;
-
-  ah = back_color;
-  ah <<= 4;
-  ah |= fore_color;
-  ax = ah;
-  ax <<= 8;
-  al = ch;
-  ax |= al;
-
-  return ax;
-}
-
-//clear video buffer array
-void clear_vga_buffer(uint16 **buffer, uint8 fore_color, uint8 back_color)
-{
-  uint32 i;
-  for(i = 0; i < BUFSIZE; i++){
-    (*buffer)[i] = vga_entry(NULL, fore_color, back_color);
-  }
-  next_line_index = 1;
-  vga_index = 0;
-	// External
-	cursor_pos_x = 0;
-	cursor_pos_y = 0;
-	vga_set_cursor_pos( cursor_pos_x, cursor_pos_y);
-}
-
-//initialize vga buffer
-void init_vga(uint8 fore_color, uint8 back_color)
-{
-  vga_buffer = (uint16*)VGA_TEXT_ADDRESS;
-  clear_vga_buffer(&vga_buffer, fore_color, back_color);
-  g_fore_color = fore_color;
-  g_back_color = back_color;
-}
-
-
-
+// a global vga buffer
+static uint8* g_vga_buffer;
 
 
 /**
@@ -86,10 +35,7 @@ void vga_disable_cursor(){
 	outb(0x3D5, 32);
 }
 
-// ------------------------------------------------------------------------
 
-// a global vga buffer
-static uint8* g_vga_buffer;
 /*
 See IntelÂ® OpenSource HD Graphics PRM pdf file for following defined data for each vga register
 and its explaination
@@ -259,6 +205,49 @@ void vga_graphics_draw_line(uint16 x1, uint16 y1, uint16 x2, uint16 y2, uint8 co
 
 }
 
+void vga_graphics_draw_rect(uint16 x, uint16 y, uint16 width, uint16 height, uint8 color) {
+    vga_graphics_draw_line(x, y, x, y + height, color);
+    vga_graphics_draw_line(x, y, x + width, y, color);
+    vga_graphics_draw_line(x + width, y, x + width, y + height, color);
+    vga_graphics_draw_line(x, y + height, x + width, y + height, color);
+}
+
+void vga_graphics_fill_rect(uint16 x, uint16 y, uint16 width, uint16 height, uint8 color) {
+    vga_graphics_draw_line(x, y, x, y + height, color);
+    vga_graphics_draw_line(x, y, x + width, y, color);
+    vga_graphics_draw_line(x + width, y, x + width, y + height, color);
+    vga_graphics_draw_line(x, y + height, x + width, y + height, color);
+    for (int i = 0; i < height; i++) {
+        vga_graphics_draw_line(x, y + i, x + width, y + i, color);
+    }
+}
+
+void draw_bresenham_circle(int xc, int yc, int x, int y, uint8 color) {
+    vga_graphics_putpixel(xc + x, yc + y, color);
+    vga_graphics_putpixel(xc - x, yc + y, color);
+    vga_graphics_putpixel(xc + x, yc - y, color);
+    vga_graphics_putpixel(xc - x, yc - y, color);
+    vga_graphics_putpixel(xc + y, yc + x, color);
+    vga_graphics_putpixel(xc - y, yc + x, color);
+    vga_graphics_putpixel(xc + y, yc - x, color);
+    vga_graphics_putpixel(xc - y, yc - x, color);
+}
+
+void vga_graphics_draw_circle(uint16 x, uint16 y, uint16 radius, uint8 color) {
+    int x2 = 0, y2 = radius;
+    int d = 3 - 2 * radius;
+    draw_bresenham_circle(x, y, x2, y2, color);
+    while (y2 >= x2) {
+        x2++;
+        if (d > 0) {
+            y2--;
+            d = d + 4 * (x2 - y2) + 10;
+        } else {
+            d = d + 4 * x2 + 6;
+        }
+        draw_bresenham_circle(x, y, x2, y2, color);
+    }
+}
 
 
 

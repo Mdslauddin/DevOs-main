@@ -66,10 +66,6 @@ enum vga_color {
 
 
 
-uint16 vga_entry(unsigned char ch, uint8 fore_color, uint8 back_color);
-void clear_vga_buffer(uint16 **buffer, uint8 fore_color, uint8 back_color);
-void init_vga(uint8 fore_color, uint8 back_color);
-
 void vga_set_cursor_pos(uint8 x, uint8 y);
 void vga_disable_cursor();
 
